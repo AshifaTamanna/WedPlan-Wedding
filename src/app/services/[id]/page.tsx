@@ -7,7 +7,10 @@ import {
   ChevronRight,
   Clock3,
   MapPin,
+  Sparkles,
+  Star,
 } from "lucide-react";
+import { ServiceDetailGallery } from "@/components/service-detail-gallery";
 import {
   featuredServices,
   serviceCategoryFilters,
@@ -55,13 +58,13 @@ export default async function ServiceDetailPage({
   const categoryLabel =
     serviceCategoryFilters.find((item) => item.value === service.category)
       ?.label ?? service.category;
-  const gallery = [
+  const gallery = Array.from(new Set([
     service.image,
-    ...(service.gallery ?? [
-      featuredServices[0].image,
-      featuredServices[1].image,
-    ]),
-  ];
+    ...(service.gallery ?? []),
+    ...featuredServices
+      .filter((item) => item.id !== service.id)
+      .map((item) => item.image),
+  ])).slice(0, 6);
 
   return (
     <main className="service-detail-page">
@@ -74,25 +77,7 @@ export default async function ServiceDetailPage({
           <span aria-current="page">{service.name}</span>
         </nav>
 
-        <section aria-label={`${service.name} photos`} className="service-gallery">
-          <div
-            aria-label={`${service.name} main photo`}
-            className="service-gallery-main"
-            role="img"
-            style={{ backgroundImage: `url("${gallery[0]}")` }}
-          />
-          <div className="service-gallery-side">
-            {gallery.slice(1).map((image, index) => (
-              <div
-                aria-label={`${service.name} gallery photo ${index + 2}`}
-                className="service-gallery-side-image"
-                key={image}
-                role="img"
-                style={{ backgroundImage: `url("${image}")` }}
-              />
-            ))}
-          </div>
-        </section>
+        <ServiceDetailGallery images={gallery} serviceName={service.name} />
 
         <div className="service-detail-grid">
           <article className="service-detail-content">
@@ -114,6 +99,15 @@ export default async function ServiceDetailPage({
                 <Clock3 aria-hidden="true" size={13} />
                 {details.coverage}
               </span>
+              {typeof service.rating === "number" && (
+                <span aria-label={`${service.rating.toFixed(1)} out of 5`}>
+                  <Star aria-hidden="true" fill="currentColor" size={14} />
+                  <strong>{service.rating.toFixed(1)}</strong>
+                  {service.reviewCount
+                    ? `${service.reviewCount} reviews`
+                    : "No reviews yet"}
+                </span>
+              )}
             </div>
 
             <section className="service-about">
@@ -168,17 +162,26 @@ export default async function ServiceDetailPage({
                 </span>
                 <div>
                   <h2>{service.vendor}</h2>
-                  <p>{details.vendorSince}</p>
+                  <p>{service.location}</p>
                 </div>
               </div>
+              <p className="service-vendor-since">{details.vendorSince}</p>
               <p className="service-vendor-bio">{details.vendorDescription}</p>
               <div className="service-vendor-stats">
                 <span>
-                  <BadgeCheck aria-hidden="true" size={12} />
+                  <Sparkles aria-hidden="true" size={13} />
                   Premium Vendor
                 </span>
-                <span>{details.vendorStats}</span>
+                <span>
+                  <BadgeCheck aria-hidden="true" size={13} />
+                  Verified Wedding Professional
+                </span>
               </div>
+              {details.vendorStats !== "Verified Wedding Professional" && (
+                <p className="service-vendor-completions">
+                  {details.vendorStats}
+                </p>
+              )}
             </section>
           </aside>
         </div>

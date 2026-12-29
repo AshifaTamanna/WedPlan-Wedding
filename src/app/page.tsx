@@ -1,11 +1,20 @@
 import Link from "next/link";
 import {
   ArrowRight,
+  Building2,
   CalendarCheck,
+  Camera,
+  Compass,
   Flower2,
+  Heart,
+  MessageCircle,
+  Shirt,
+  Sparkles,
   ShieldCheck,
+  Utensils,
   UsersRound,
 } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 import { HomeHero } from "@/components/home-hero";
 import { ServiceCard } from "@/components/service-card";
 import {
@@ -13,9 +22,18 @@ import {
   serviceCategoryFilters,
 } from "@/lib/services";
 
-const serviceCategories = serviceCategoryFilters.map((category, index) => ({
+const categoryIcons: Record<string, LucideIcon> = {
+  Photography: Camera,
+  Venues: Building2,
+  Decoration: Flower2,
+  Catering: Utensils,
+  Makeup: Sparkles,
+  "Wedding Fashion": Shirt,
+};
+
+const serviceCategories = serviceCategoryFilters.map((category) => ({
   name: category.label,
-  image: featuredServices[index].image,
+  Icon: categoryIcons[category.value] ?? Sparkles,
 }));
 
 const platformBenefits = [
@@ -51,18 +69,21 @@ const planningSteps = [
     title: "Discover",
     description:
       "Explore wedding services filtered by category, location, and transparent pricing.",
+    Icon: Compass,
   },
   {
     number: "2",
     title: "Connect",
     description:
       "Submit a booking request with your celebration date, location, and notes.",
+    Icon: MessageCircle,
   },
   {
     number: "3",
     title: "Celebrate",
     description:
       "Connect with your selected vendor, finalize your timeline, and enjoy your day.",
+    Icon: Heart,
   },
 ];
 
@@ -75,24 +96,28 @@ export default function Home() {
         className="featured-section"
         id="featured-services"
       >
-        <div className="featured-heading">
-          <div>
-            <h2 id="featured-services-title">Discover Our Featured Services</h2>
-            <p>
-              Find the perfect professionals to make every wedding moment
-              unforgettable.
-            </p>
+        <div className="featured-inner">
+          <div className="featured-heading">
+            <div>
+              <h2 id="featured-services-title">
+                Discover Our Featured Services
+              </h2>
+              <p>
+                Find the perfect professionals to make every wedding moment
+                unforgettable.
+              </p>
+            </div>
+            <Link className="featured-all-link" href="/services">
+              View All Services
+              <ArrowRight aria-hidden="true" size={15} />
+            </Link>
           </div>
-          <Link className="featured-all-link" href="/services">
-            View all services
-            <ArrowRight aria-hidden="true" size={13} />
-          </Link>
-        </div>
 
-        <div className="featured-grid">
-          {featuredServices.map((service) => (
-            <ServiceCard key={service.id} service={service} />
-          ))}
+          <div className="featured-grid">
+            {featuredServices.map((service) => (
+              <ServiceCard key={service.id} service={service} />
+            ))}
+          </div>
         </div>
       </section>
 
@@ -101,6 +126,14 @@ export default function Home() {
         className="categories-section"
         id="wedding-categories"
       >
+        <span
+          aria-hidden="true"
+          className="category-lantern category-lantern-left"
+        />
+        <span
+          aria-hidden="true"
+          className="category-lantern category-lantern-right"
+        />
         <div className="categories-inner">
           <div className="centered-section-heading">
             <h2 id="categories-title">
@@ -113,22 +146,23 @@ export default function Home() {
           </div>
 
           <div className="category-grid">
-            {serviceCategories.map((category) => (
+            {serviceCategories.map(({ name, Icon }) => (
               <Link
-                aria-label={`Explore ${category.name}`}
+                aria-label={`Explore ${name}`}
                 className="category-card"
-                href={`/services?category=${encodeURIComponent(category.name)}`}
-                key={category.name}
+                href={`/services?category=${encodeURIComponent(name)}`}
+                key={name}
               >
-                <span
+                <Icon
                   aria-hidden="true"
-                  className="category-thumbnail"
-                  style={{ backgroundImage: `url("${category.image}")` }}
+                  className="category-card-icon"
+                  size={38}
+                  strokeWidth={1.6}
                 />
                 <span className="category-card-copy">
-                  <strong>{category.name}</strong>
-                  <span>
-                    Explore <ArrowRight aria-hidden="true" size={10} />
+                  <strong>{name}</strong>
+                  <span className="category-explore">
+                    Explore <ArrowRight aria-hidden="true" size={14} />
                   </span>
                 </span>
               </Link>
@@ -177,11 +211,16 @@ export default function Home() {
           </div>
 
           <div className="planning-steps">
-            {planningSteps.map(({ number, title, description }) => (
+            {planningSteps.map(({ number, title, description, Icon }) => (
               <article className="planning-step-card" key={number}>
-                <span aria-hidden="true" className="planning-step-number">
-                  {number}
-                </span>
+                <div className="planning-step-visual">
+                  <span aria-hidden="true" className="planning-step-icon">
+                    <Icon size={34} strokeWidth={1.6} />
+                  </span>
+                  <span aria-hidden="true" className="planning-step-number">
+                    {number}
+                  </span>
+                </div>
                 <h3>{title}</h3>
                 <p>{description}</p>
               </article>
