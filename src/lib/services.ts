@@ -8,6 +8,16 @@ export type WeddingService = {
   price: string;
   image: string;
   featured?: boolean;
+  gallery?: [string, string];
+  details?: {
+    coverage: string;
+    description: string;
+    additionalDescription: string;
+    included: string[];
+    vendorSince: string;
+    vendorDescription: string;
+    vendorStats: string;
+  };
 };
 
 export const featuredServices: WeddingService[] = [
@@ -21,6 +31,27 @@ export const featuredServices: WeddingService[] = [
     price: "$3,850",
     image:
       "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=80",
+    gallery: [
+      "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=800&q=80",
+    ],
+    details: {
+      coverage: "10 Hours Full-Day Coverage",
+      description:
+        "Lumiere Editorial Film & Photo blends timeless medium-format film with unobtrusive digital storytelling. Led by Clara Vance, our two-photographer team captures candid emotional moments, architectural venue details, and golden-hour portraits with luminous natural color.",
+      additionalDescription:
+        "Every commission includes a pre-wedding timeline consultation, an online high-resolution gallery delivered within four weeks, and archival fine-art print rights.",
+      included: [
+        "Two lead editorial photographers",
+        "35mm & medium-format film rolls",
+        "800+ curated & color-graded images",
+        "48-hour sneak peek gallery",
+      ],
+      vendorSince: "Member since 2023 · Napa Valley, CA",
+      vendorDescription:
+        "Published in editorial bridal journals across California and Tuscany, specializing in intimate estate weddings.",
+      vendorStats: "48 Completed Weddings",
+    },
   },
   {
     id: "villa-aurelia-historic-courtyard",
