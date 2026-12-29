@@ -40,14 +40,14 @@ export default function SignInPage() {
 
         <div className="signin-story-copy">
           <h2>
-            Every Beautiful
+            Let&apos;s Plan
             <br />
-            Beginning Starts Here
+            Something Beautiful
           </h2>
           <p>
-            Return to your curated shortlist of wedding photographers,
-            florists, and timeless venues — all organized in one calm
-            workspace.
+            Discover exceptional wedding professionals, find the details that
+            inspire you, and bring your celebration together in one welcoming
+            place.
           </p>
         </div>
       </section>

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BadgeCheck, CalendarCheck, ListChecks } from "lucide-react";
 import { SignInBackButton } from "@/components/signin-back-button";
 import { SignUpForm } from "@/components/signup-form";
 
@@ -43,14 +44,26 @@ export default function SignUpPage() {
 
         <div className="signin-story-copy signup-story-copy">
           <h2>
-            Let&apos;s Plan
-            <br />
-            Something Beautiful
+            Start Your Wedding Journey with WedPlan
           </h2>
           <p>
-            Join thousands of couples and curated wedding artisans crafting
-            unforgettable celebrations.
+            Find trusted people, thoughtful ideas, and the right tools to make
+            your celebration feel unmistakably yours.
           </p>
+          <ul aria-label="WedPlan benefits" className="signup-story-features">
+            <li>
+              <BadgeCheck aria-hidden="true" size={18} />
+              <span>Verified Vendors</span>
+            </li>
+            <li>
+              <CalendarCheck aria-hidden="true" size={18} />
+              <span>Easy Booking</span>
+            </li>
+            <li>
+              <ListChecks aria-hidden="true" size={18} />
+              <span>All-in-One Planning</span>
+            </li>
+          </ul>
         </div>
       </section>
 

@@ -1,7 +1,14 @@
 "use client";
 
 import { useState, type ChangeEvent, type FormEvent } from "react";
-import { Building2, CheckCircle2, Heart, ImagePlus } from "lucide-react";
+import {
+  Building2,
+  CheckCircle2,
+  Eye,
+  EyeOff,
+  Heart,
+  ImagePlus,
+} from "lucide-react";
 import Link from "next/link";
 
 type AccountRole = "customer" | "vendor";
@@ -10,6 +17,8 @@ export function SignUpForm() {
   const [role, setRole] = useState<AccountRole | "">("");
   const [photoName, setPhotoName] = useState("");
   const [notice, setNotice] = useState("");
+  const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
 
   function handlePhotoChange(event: ChangeEvent<HTMLInputElement>) {
     const photo = event.currentTarget.files?.[0];
@@ -137,25 +146,44 @@ export function SignUpForm() {
           </label>
         </div>
 
-        <label className="signup-field">
-          <span>Password</span>
-          <input
-            autoComplete="new-password"
-            minLength={8}
-            name="password"
-            pattern="(?=.*[0-9]|.*[^A-Za-z0-9]).{8,}"
-            placeholder="Create a strong password"
-            required
-            type="password"
-          />
-        </label>
+        <div className="signup-field">
+          <label htmlFor="signup-password">Password</label>
+          <span className="signup-password-wrap">
+            <input
+              autoComplete="new-password"
+              id="signup-password"
+              minLength={8}
+              name="password"
+              onChange={(event) => setPassword(event.currentTarget.value)}
+              pattern="(?=.*[0-9]|.*[^A-Za-z0-9]).{8,}"
+              placeholder="Create a strong password"
+              required
+              type={showPassword ? "text" : "password"}
+              value={password}
+            />
+            <button
+              aria-label={showPassword ? "Hide password" : "Show password"}
+              className="password-visibility-button"
+              onClick={() => setShowPassword((visible) => !visible)}
+              type="button"
+            >
+              {showPassword ? (
+                <EyeOff aria-hidden="true" size={16} />
+              ) : (
+                <Eye aria-hidden="true" size={16} />
+              )}
+            </button>
+          </span>
+        </div>
 
         <div className="signup-password-rules">
-          <span>
+          <span className={password.length >= 8 ? "is-valid" : ""}>
             <CheckCircle2 aria-hidden="true" size={11} />
             At least 8 characters
           </span>
-          <span>
+          <span
+            className={/[0-9]|[^A-Za-z0-9]/.test(password) ? "is-valid" : ""}
+          >
             <CheckCircle2 aria-hidden="true" size={11} />
             One number or symbol
           </span>

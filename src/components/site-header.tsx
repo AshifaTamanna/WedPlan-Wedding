@@ -74,16 +74,16 @@ export function SiteHeader() {
         <Link className="site-nav-link" href="/services" onClick={closeMenu}>
           Vendors
         </Link>
+        <div className="header-actions">
+          <Link className="header-sign-in" href="/signin" onClick={closeMenu}>
+            Sign In
+          </Link>
+          <Link className="header-sign-up" href="/signup" onClick={closeMenu}>
+            Sign Up
+          </Link>
+        </div>
       </nav>
 
-      <div className="header-actions">
-        <Link className="header-sign-in" href="/signin" onClick={closeMenu}>
-          Sign In
-        </Link>
-        <Link className="header-sign-up" href="/signup" onClick={closeMenu}>
-          Sign Up
-        </Link>
-      </div>
       <button
         aria-controls="site-navigation"
         aria-expanded={isMenuOpen}

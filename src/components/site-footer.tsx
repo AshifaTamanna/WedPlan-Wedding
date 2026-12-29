@@ -61,7 +61,7 @@ export function SiteFooter() {
               rel="noreferrer"
               target="_blank"
             >
-              <Camera aria-hidden="true" size={14} />
+              <Camera aria-hidden="true" size={16} />
             </a>
             <a
               aria-label="Facebook"
@@ -69,7 +69,7 @@ export function SiteFooter() {
               rel="noreferrer"
               target="_blank"
             >
-              <UsersRound aria-hidden="true" size={14} />
+              <UsersRound aria-hidden="true" size={16} />
             </a>
             <a
               aria-label="Pinterest"
@@ -77,7 +77,7 @@ export function SiteFooter() {
               rel="noreferrer"
               target="_blank"
             >
-              <Bookmark aria-hidden="true" size={14} />
+              <Bookmark aria-hidden="true" size={16} />
             </a>
           </div>
         </div>
@@ -106,15 +106,15 @@ export function SiteFooter() {
         <div className="footer-link-column footer-contact-column">
           <h2>Contact</h2>
           <a href="mailto:wp@wedplan.com">
-            <Mail aria-hidden="true" size={13} />
+            <Mail aria-hidden="true" size={15} />
             <span>wp@wedplan.com</span>
           </a>
           <a href="tel:+8801312205353">
-            <Phone aria-hidden="true" size={13} />
+            <Phone aria-hidden="true" size={15} />
             <span>+880 1312-205353</span>
           </a>
           <p>
-            <MapPin aria-hidden="true" size={13} />
+            <MapPin aria-hidden="true" size={15} />
             <span>San Francisco &amp; Napa Valley, CA</span>
           </p>
         </div>

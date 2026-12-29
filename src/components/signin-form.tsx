@@ -15,6 +15,13 @@ export function SignInForm() {
 
   return (
     <div className="signin-content">
+      <div aria-hidden="true" className="signin-emblem">
+        <svg fill="none" viewBox="0 0 48 36">
+          <circle cx="18" cy="19" r="13" stroke="currentColor" strokeWidth="1.5" />
+          <circle cx="30" cy="19" r="13" stroke="currentColor" strokeWidth="1.5" />
+          <path d="m23 4 2-3 2 3-2 3-2-3Z" fill="currentColor" />
+        </svg>
+      </div>
       <header className="signin-heading">
         <h1>Welcome Back</h1>
         <p>
