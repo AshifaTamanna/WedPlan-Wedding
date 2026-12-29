@@ -10,7 +10,9 @@ type SiteShellProps = {
 };
 
 export function SiteShell({ children, footer, header }: SiteShellProps) {
-  const isAuthenticationPage = usePathname() === "/signin";
+  const pathname = usePathname();
+  const isAuthenticationPage =
+    pathname === "/signin" || pathname === "/signup";
 
   return (
     <>

@@ -1,0 +1,199 @@
+"use client";
+
+import { useState, type ChangeEvent, type FormEvent } from "react";
+import { Building2, CheckCircle2, Heart, ImagePlus } from "lucide-react";
+import Link from "next/link";
+
+type AccountRole = "customer" | "vendor";
+
+export function SignUpForm() {
+  const [role, setRole] = useState<AccountRole | "">("");
+  const [photoName, setPhotoName] = useState("");
+  const [notice, setNotice] = useState("");
+
+  function handlePhotoChange(event: ChangeEvent<HTMLInputElement>) {
+    const photo = event.currentTarget.files?.[0];
+    if (!photo) return;
+
+    if (!["image/jpeg", "image/png"].includes(photo.type)) {
+      setPhotoName("");
+      setNotice("Choose a JPG or PNG image.");
+      event.currentTarget.value = "";
+      return;
+    }
+
+    if (photo.size > 2 * 1024 * 1024) {
+      setPhotoName("");
+      setNotice("Profile photos must be 2 MB or smaller.");
+      event.currentTarget.value = "";
+      return;
+    }
+
+    setPhotoName(photo.name);
+    setNotice("");
+  }
+
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setNotice("Account creation will be available after Better Auth is connected.");
+  }
+
+  return (
+    <div className="signup-content">
+      <header className="signup-heading">
+        <h1>Create Your Account</h1>
+        <p>
+          Choose whether you are planning your wedding or showcasing your
+          services.
+        </p>
+      </header>
+
+      <form className="signup-form" onSubmit={handleSubmit}>
+        <fieldset className="signup-role-fieldset">
+          <legend>Account Role</legend>
+          <div className="signup-role-options">
+            <label
+              className={`signup-role-card${role === "customer" ? " is-selected" : ""}`}
+            >
+              <input
+                checked={role === "customer"}
+                name="role"
+                onChange={() => setRole("customer")}
+                required
+                type="radio"
+                value="customer"
+              />
+              <span aria-hidden="true" className="signup-role-icon">
+                <Heart size={15} />
+              </span>
+              <span className="signup-role-copy">
+                <strong>Customer</strong>
+                <span>Discover venues &amp; send booking requests</span>
+              </span>
+            </label>
+
+            <label
+              className={`signup-role-card${role === "vendor" ? " is-selected" : ""}`}
+            >
+              <input
+                checked={role === "vendor"}
+                name="role"
+                onChange={() => setRole("vendor")}
+                required
+                type="radio"
+                value="vendor"
+              />
+              <span aria-hidden="true" className="signup-role-icon">
+                <Building2 size={15} />
+              </span>
+              <span className="signup-role-copy">
+                <strong>Vendor</strong>
+                <span>List wedding services &amp; manage bookings</span>
+              </span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div className="signup-photo-row">
+          <span aria-hidden="true" className="signup-photo-icon">
+            <ImagePlus size={16} />
+          </span>
+          <span className="signup-photo-copy">
+            <strong>Profile Photo (Optional)</strong>
+            <span>JPG or PNG up to 2 MB</span>
+            {photoName && <span className="signup-photo-name">{photoName}</span>}
+          </span>
+          <label className="signup-upload-button">
+            Upload
+            <input
+              accept="image/jpeg,image/png"
+              aria-label="Upload profile photo"
+              name="profilePhoto"
+              onChange={handlePhotoChange}
+              type="file"
+            />
+          </label>
+        </div>
+
+        <div className="signup-field-grid">
+          <label className="signup-field">
+            <span>Full Name</span>
+            <input
+              autoComplete="name"
+              name="fullName"
+              placeholder="Sophia Rahman"
+              required
+            />
+          </label>
+          <label className="signup-field">
+            <span>Email Address</span>
+            <input
+              autoComplete="email"
+              name="email"
+              placeholder="sophia@example.com"
+              required
+              type="email"
+            />
+          </label>
+        </div>
+
+        <label className="signup-field">
+          <span>Password</span>
+          <input
+            autoComplete="new-password"
+            minLength={8}
+            name="password"
+            pattern="(?=.*[0-9]|.*[^A-Za-z0-9]).{8,}"
+            placeholder="Create a strong password"
+            required
+            type="password"
+          />
+        </label>
+
+        <div className="signup-password-rules">
+          <span>
+            <CheckCircle2 aria-hidden="true" size={11} />
+            At least 8 characters
+          </span>
+          <span>
+            <CheckCircle2 aria-hidden="true" size={11} />
+            One number or symbol
+          </span>
+        </div>
+
+        <button className="signup-submit-button" type="submit">
+          Create Account
+        </button>
+
+        <div aria-hidden="true" className="signup-divider">
+          <span />
+          <span>or</span>
+          <span />
+        </div>
+
+        <button
+          className="signup-google-button"
+          onClick={() =>
+            setNotice("Google sign up will be available after auth setup.")
+          }
+          type="button"
+        >
+          <span aria-hidden="true" className="google-mark">
+            G
+          </span>
+          Continue with Google
+        </button>
+
+        {notice && (
+          <p aria-live="polite" className="signup-notice" role="status">
+            {notice}
+          </p>
+        )}
+      </form>
+
+      <p className="signup-signin-prompt">
+        Already have an account? <Link href="/signin">Sign In</Link>
+      </p>
+    </div>
+  );
+}
