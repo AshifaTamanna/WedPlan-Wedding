@@ -7,6 +7,8 @@ export type WeddingService = {
   initials: string;
   price: string;
   image: string;
+  rating?: number;
+  reviewCount?: number;
   featured?: boolean;
   gallery?: [string, string];
   details?: {
@@ -29,6 +31,8 @@ export const featuredServices: WeddingService[] = [
     vendor: "Clara Vance Studio",
     initials: "CV",
     price: "$3,850",
+    rating: 4.9,
+    reviewCount: 128,
     image:
       "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=80",
     gallery: [
@@ -61,6 +65,8 @@ export const featuredServices: WeddingService[] = [
     vendor: "Alina Estates",
     initials: "AE",
     price: "$8,500",
+    rating: 4.9,
+    reviewCount: 96,
     image:
       "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=800&q=80",
     featured: true,
@@ -73,6 +79,8 @@ export const featuredServices: WeddingService[] = [
     vendor: "Marcel Thomas Design",
     initials: "MT",
     price: "$2,900",
+    rating: 4.8,
+    reviewCount: 84,
     image:
       "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=800&q=80",
   },
@@ -84,6 +92,8 @@ export const featuredServices: WeddingService[] = [
     vendor: "Laurent Culinary",
     initials: "LC",
     price: "$4,600",
+    rating: 4.9,
+    reviewCount: 72,
     image:
       "https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=800&q=80",
   },
@@ -95,6 +105,8 @@ export const featuredServices: WeddingService[] = [
     vendor: "Camille Cho Beauty",
     initials: "CC",
     price: "$1,450",
+    rating: 4.8,
+    reviewCount: 65,
     image:
       "https://images.unsplash.com/photo-1529636798458-92182e662485?auto=format&fit=crop&w=800&q=80",
   },
@@ -106,6 +118,8 @@ export const featuredServices: WeddingService[] = [
     vendor: "Maison Celine",
     initials: "MC",
     price: "$3,200",
+    rating: 4.9,
+    reviewCount: 57,
     image:
       "https://images.unsplash.com/photo-1591604466107-ec97de577aff?auto=format&fit=crop&w=800&q=80",
   },
