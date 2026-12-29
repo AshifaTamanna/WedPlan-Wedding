@@ -8,9 +8,7 @@ type ServiceCardProps = {
 
 export function ServiceCard({ service }: ServiceCardProps) {
   return (
-    <article
-      className={`service-card${service.featured ? " is-featured" : ""}`}
-    >
+    <article className="service-card">
       <div
         aria-label={`${service.category} service`}
         className="service-card-image"

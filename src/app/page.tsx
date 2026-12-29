@@ -135,8 +135,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-      <div aria-hidden="true" className="hero-bottom-line" />
-
       <section
         aria-labelledby="featured-services-title"
         className="featured-section"
