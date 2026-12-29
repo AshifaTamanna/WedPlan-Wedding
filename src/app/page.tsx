@@ -1,13 +1,12 @@
 import Link from "next/link";
 import {
   ArrowRight,
-  BadgeCheck,
   CalendarCheck,
   Flower2,
   ShieldCheck,
-  Sparkles,
   UsersRound,
 } from "lucide-react";
+import { HomeHero } from "@/components/home-hero";
 import { ServiceCard } from "@/components/service-card";
 import {
   featuredServices,
@@ -70,71 +69,7 @@ const planningSteps = [
 export default function Home() {
   return (
     <main className="home-page">
-      <section aria-labelledby="hero-title" className="hero-section">
-        <div className="hero-copy">
-          <div className="hero-eyebrow">
-            <BadgeCheck aria-hidden="true" size={13} />
-            Curated Luxury Wedding Marketplace
-          </div>
-          <h1 id="hero-title">
-            Your Dream
-            <br />
-            Wedding Starts Here
-          </h1>
-          <p className="hero-description">
-            Discover exceptional wedding professionals, explore beautiful
-            venues, and bring your perfect wedding vision to life — all in one
-            place.
-          </p>
-          <div className="hero-actions">
-            <Link className="button button-primary" href="/services">
-              Explore Wedding Services
-              <ArrowRight aria-hidden="true" size={16} />
-            </Link>
-            <Link className="button button-secondary" href="#how-it-works">
-              Discover How It Works
-            </Link>
-          </div>
-
-          <div aria-label="WedPlan statistics" className="hero-stats">
-            <div className="hero-stat">
-              <strong>1,400+</strong>
-              <span>Verified Vendors</span>
-            </div>
-            <div className="hero-stat">
-              <strong>28,500</strong>
-              <span>Celebrations Planned</span>
-            </div>
-            <div className="hero-stat">
-              <strong>4.9 / 5</strong>
-              <span>Couple Satisfaction</span>
-            </div>
-          </div>
-        </div>
-
-        <div className="hero-visual">
-          <div
-            aria-label="A romantic outdoor wedding ceremony beneath a floral arch"
-            className="hero-photo"
-            role="img"
-          >
-            <span className="photo-caption">
-              <Sparkles aria-hidden="true" size={14} />
-              A day to remember
-            </span>
-          </div>
-          <div className="vendor-card">
-            <span aria-hidden="true" className="vendor-avatar">
-              VA
-            </span>
-            <div className="vendor-info">
-              <strong>Villa Aurelia Estate &amp; Florals</strong>
-              <span>Sonoma Coast, CA · Featured Autumn Venue</span>
-            </div>
-            <span className="editor-badge">Editor&apos;s Pick</span>
-          </div>
-        </div>
-      </section>
+      <HomeHero />
       <section
         aria-labelledby="featured-services-title"
         className="featured-section"

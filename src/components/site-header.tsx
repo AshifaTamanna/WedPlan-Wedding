@@ -1,12 +1,16 @@
 "use client";
 
 import Link from "next/link";
+import { Menu, X } from "lucide-react";
 import { usePathname } from "next/navigation";
+import { useState } from "react";
 
 export function SiteHeader() {
   const pathname = usePathname();
   const isHome = pathname === "/";
   const isServices = pathname.startsWith("/services");
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const closeMenu = () => setIsMenuOpen(false);
 
   return (
     <header className="site-header">
@@ -39,11 +43,16 @@ export function SiteHeader() {
         <span>WedPlan</span>
       </Link>
 
-      <nav aria-label="Main navigation" className="site-nav">
+      <nav
+        aria-label="Main navigation"
+        className={`site-nav${isMenuOpen ? " is-open" : ""}`}
+        id="site-navigation"
+      >
         <Link
           aria-current={isHome ? "page" : undefined}
           className={`site-nav-link${isHome ? " is-active" : ""}`}
           href="/"
+          onClick={closeMenu}
         >
           Home
         </Link>
@@ -51,19 +60,44 @@ export function SiteHeader() {
           aria-current={isServices ? "page" : undefined}
           className={`site-nav-link${isServices ? " is-active" : ""}`}
           href="/services"
+          onClick={closeMenu}
         >
           Browse Services
+        </Link>
+        <Link
+          className="site-nav-link"
+          href="/#how-it-works"
+          onClick={closeMenu}
+        >
+          How It Works
+        </Link>
+        <Link className="site-nav-link" href="/services" onClick={closeMenu}>
+          Vendors
         </Link>
       </nav>
 
       <div className="header-actions">
-        <Link className="header-sign-in" href="/signin">
+        <Link className="header-sign-in" href="/signin" onClick={closeMenu}>
           Sign In
         </Link>
-        <Link className="header-sign-up" href="/signup">
+        <Link className="header-sign-up" href="/signup" onClick={closeMenu}>
           Sign Up
         </Link>
       </div>
+      <button
+        aria-controls="site-navigation"
+        aria-expanded={isMenuOpen}
+        aria-label={isMenuOpen ? "Close navigation" : "Open navigation"}
+        className="mobile-menu-toggle"
+        onClick={() => setIsMenuOpen((isOpen) => !isOpen)}
+        type="button"
+      >
+        {isMenuOpen ? (
+          <X aria-hidden="true" size={19} />
+        ) : (
+          <Menu aria-hidden="true" size={19} />
+        )}
+      </button>
     </header>
   );
 }
