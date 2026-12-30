@@ -116,7 +116,7 @@ export function SiteFooter() {
           </a>
           <p>
             <MapPin aria-hidden="true" size={15} />
-            <span>San Francisco &amp; Napa Valley, CA</span>
+            <span>Dhaka, Bangladesh</span>
           </p>
         </div>
       </div>

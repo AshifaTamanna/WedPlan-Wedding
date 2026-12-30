@@ -225,34 +225,37 @@ export const getAdminServiceDetails = (serviceId: string) =>
   apiRequest<AdminServiceDetails>(
     `/api/admin/services/${encodeURIComponent(serviceId)}`,
   );
-export const updateAdminServiceStatus = (
+export async function updateAdminServiceStatus(
   serviceId: string,
   approvalStatus: "approved" | "rejected",
   rejectionReason?: string,
-) =>
-  apiRequest<AdminServiceDetails>(
+) {
+  return apiRequest<AdminServiceDetails>(
     `/api/admin/services/${encodeURIComponent(serviceId)}/status`,
     {
       method: "PATCH",
       body: JSON.stringify({ approvalStatus, rejectionReason }),
     },
   );
-export const updateAdminServiceAvailability = (
+}
+export async function updateAdminServiceAvailability(
   serviceId: string,
   availability: "active" | "paused" | "hidden",
-) =>
-  apiRequest<AdminServiceDetails>(
+) {
+  return apiRequest<AdminServiceDetails>(
     `/api/admin/services/${encodeURIComponent(serviceId)}/availability`,
     {
       method: "PATCH",
       body: JSON.stringify({ availability }),
     },
   );
-export const deleteAdminService = (serviceId: string) =>
-  apiRequest<void>(
+}
+export async function deleteAdminService(serviceId: string) {
+  return apiRequest<void>(
     `/api/admin/services/${encodeURIComponent(serviceId)}`,
     { method: "DELETE" },
   );
+}
 export const getAdminTransactions = (
   filters: AdminTransactionFilters = {},
 ) => {

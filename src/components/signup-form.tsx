@@ -285,7 +285,7 @@ export function SignUpForm({ vendorOnly = false }: SignUpFormProps) {
                   autoComplete="address-level2"
                   maxLength={200}
                   name="businessLocation"
-                  placeholder="City, region"
+                  placeholder="Dhaka, Bangladesh"
                   required
                 />
               </label>

@@ -12788,16 +12788,24 @@
   outline: 0;
 }
 
-.admin-transactions-search {
+.admin-transactions-filter .admin-transactions-search {
+  width: 100%;
+  min-width: 0;
+  height: 42px;
   display: flex;
+  align-self: end;
   align-items: center;
   gap: 8px;
+  overflow: hidden;
   padding: 0 10px;
   color: #758477;
 }
 
-.admin-transactions-search input {
-  height: auto;
+.admin-transactions-filter .admin-transactions-search input {
+  min-width: 0;
+  height: 40px;
+  flex: 1;
+  padding: 0;
   border: 0;
   background: transparent;
 }
