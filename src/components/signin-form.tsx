@@ -42,24 +42,6 @@ export function SignInForm({ vendorOnly = false, adminOnly = false }: SignInForm
         return;
       }
 
-      if (vendorOnly && data?.user.role !== "vendor") {
-        const { error: signOutError } = await authClient.signOut();
-        setNotice(
-          signOutError?.message ??
-            "This account is not registered as a vendor.",
-        );
-        return;
-      }
-
-      if (adminOnly && data?.user.role !== "admin") {
-        const { error: signOutError } = await authClient.signOut();
-        setNotice(
-          signOutError?.message ??
-            "This account is not registered as an administrator.",
-        );
-        return;
-      }
-
       router.replace(getPostAuthPath(data?.user.role));
       router.refresh();
     } catch (error) {
@@ -81,19 +63,9 @@ export function SignInForm({ vendorOnly = false, adminOnly = false }: SignInForm
         </svg>
       </div>
       <header className="signin-heading">
-        <h1>
-          {adminOnly
-            ? "Administrator Sign In"
-            : vendorOnly
-              ? "Vendor Sign In"
-              : "Welcome Back"}
-        </h1>
+        <h1>Welcome Back</h1>
         <p>
-          {adminOnly
-            ? "Secure access for authorized WedPlan platform administrators."
-            : vendorOnly
-              ? "Sign in to manage your wedding business and booking requests."
-              : "Sign in to manage your wedding bookings, vendor inquiries, and saved services."}
+          Sign in to access your WedPlan account.
         </p>
       </header>
 
@@ -160,27 +132,23 @@ export function SignInForm({ vendorOnly = false, adminOnly = false }: SignInForm
           {isSubmitting ? "Signing In..." : "Sign In"}
         </button>
 
-        {!vendorOnly && !adminOnly && (
-          <>
-            <div aria-hidden="true" className="signin-divider">
-              <span />
-              <span>or</span>
-              <span />
-            </div>
-            <button
-              className="google-signin-button"
-              onClick={() =>
-                setNotice("Google sign in is not configured yet.")
-              }
-              type="button"
-            >
-              <span aria-hidden="true" className="google-mark">
-                G
-              </span>
-              Continue with Google
-            </button>
-          </>
-        )}
+        <div aria-hidden="true" className="signin-divider">
+          <span />
+          <span>or</span>
+          <span />
+        </div>
+        <button
+          className="google-signin-button"
+          onClick={() =>
+            setNotice("Google sign in is not configured yet.")
+          }
+          type="button"
+        >
+          <span aria-hidden="true" className="google-mark">
+            G
+          </span>
+          Continue with Google
+        </button>
 
         {notice && (
           <p aria-live="polite" className="signin-notice" role="status">
@@ -189,14 +157,10 @@ export function SignInForm({ vendorOnly = false, adminOnly = false }: SignInForm
         )}
       </form>
 
-      {!adminOnly && (
-        <p className="signup-prompt">
-          New to WedPlan?{" "}
-          <Link href={vendorOnly ? "/vendor/signup" : "/signup"}>
-            {vendorOnly ? "Register as a Vendor" : "Create an Account"}
-          </Link>
-        </p>
-      )}
+      <p className="signup-prompt">
+        New to WedPlan?{" "}
+        <Link href="/signup">Create an Account</Link>
+      </p>
     </div>
   );
 }

@@ -87,7 +87,7 @@ export function AdminTransactions() {
     setError("");
     getAdminTransactions({
       search,
-      status: status as "all" | "successful" | "pending" | "failed",
+      status: status as "all" | "successful" | "pending" | "cancelled" | "failed" | "expired",
       plan: plan as "all" | "free" | "premium",
       date: dateFilter as "all" | "today" | "7days" | "30days" | "custom",
       startDate,
@@ -175,6 +175,30 @@ export function AdminTransactions() {
           tone: "beige",
         },
         {
+          label: "Cancelled Payments",
+          value: data.statistics.cancelledPayments,
+          formatted: data.statistics.cancelledPayments.toLocaleString("en-BD"),
+          description: "Checkout attempts cancelled",
+          Icon: CircleSlash2,
+          tone: "rose",
+        },
+        {
+          label: "Failed Payments",
+          value: data.statistics.failedPayments,
+          formatted: data.statistics.failedPayments.toLocaleString("en-BD"),
+          description: "Verified Stripe failures",
+          Icon: CircleSlash2,
+          tone: "rose",
+        },
+        {
+          label: "Expired Payments",
+          value: data.statistics.expiredPayments,
+          formatted: data.statistics.expiredPayments.toLocaleString("en-BD"),
+          description: "Expired Checkout Sessions",
+          Icon: Clock3,
+          tone: "beige",
+        },
+        {
           label: "Total Revenue",
           value: data.statistics.totalRevenue,
           formatted: formatBdt(data.statistics.totalRevenue),
@@ -188,7 +212,9 @@ export function AdminTransactions() {
   const statusColors = [
     { name: "Successful", value: 0, color: "#064E42" },
     { name: "Pending", value: 0, color: "#D8B66A" },
+    { name: "Cancelled", value: 0, color: "#E9D9C5" },
     { name: "Failed", value: 0, color: "#C58A82" },
+    { name: "Expired", value: 0, color: "#9A9A9A" },
   ];
   if (data) {
     for (const item of data.analytics.statusDistribution) {
@@ -285,7 +311,9 @@ export function AdminTransactions() {
                 <option value="all">All Statuses</option>
                 <option value="successful">Successful</option>
                 <option value="pending">Pending</option>
+                <option value="cancelled">Cancelled</option>
                 <option value="failed">Failed</option>
+                <option value="expired">Expired</option>
               </select>
             </label>
             <label>

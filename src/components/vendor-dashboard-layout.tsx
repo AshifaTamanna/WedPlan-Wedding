@@ -57,9 +57,7 @@ export function VendorDashboardLayout({
   useEffect(() => {
     if (isPending || error) return;
     if (!user) {
-      router.replace(
-        `/vendor/signin?callbackURL=${encodeURIComponent(pathname || "/vendor/dashboard")}`,
-      );
+      router.replace("/signin");
     } else if (user.role !== "vendor") {
       router.replace("/");
     }
@@ -115,7 +113,7 @@ export function VendorDashboardLayout({
         <main className="vendor-dashboard-access-error">
           <h1>We couldn&apos;t verify your account</h1>
           <p>{error.message}</p>
-          <Link href="/vendor/signin">Sign in as a vendor</Link>
+          <Link href="/signin">Sign in as a vendor</Link>
         </main>
       </>
     );

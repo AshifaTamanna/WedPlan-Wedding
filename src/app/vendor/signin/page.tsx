@@ -1,10 +1,5 @@
-import { SignInForm } from "@/components/signin-form";
-import { VendorAuthFrame } from "@/components/vendor-auth-frame";
+import { redirect } from "next/navigation";
 
 export default function VendorSignInPage() {
-  return (
-    <VendorAuthFrame>
-      <SignInForm vendorOnly />
-    </VendorAuthFrame>
-  );
+  redirect("/signin");
 }

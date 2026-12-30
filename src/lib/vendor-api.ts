@@ -46,17 +46,20 @@ export type VendorBooking = CustomerBooking & {
 
 export type VendorSubscription = {
   currentPlan: "free" | "premium";
+  subscriptionStatus: "free" | "active" | "expired" | "cancelled";
+  subscriptionExpiresAt: string | null;
   planPriceBdt: number | null;
   premiumPriceBdt: number | null;
-  serviceLimit: number;
+  premiumCurrency: "USD" | "BDT";
+  serviceLimit: number | null;
   serviceSlotsUsed: number;
-  serviceSlotsRemaining: number;
+  serviceSlotsRemaining: number | null;
   planValidity: string;
   paymentAvailable: boolean;
   plans: Array<{
     id: "free" | "premium";
     priceBdt: number | null;
-    serviceLimit: number;
+    serviceLimit: number | null;
     validity: string;
   }>;
 };

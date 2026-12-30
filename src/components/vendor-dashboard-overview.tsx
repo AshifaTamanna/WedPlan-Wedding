@@ -116,11 +116,13 @@ export function VendorDashboardOverview() {
   ];
   const usagePercent = Math.min(
     100,
-    Math.round(
-      (overview.subscription.serviceSlotsUsed /
-        overview.subscription.serviceLimit) *
-        100,
-    ),
+    overview.subscription.serviceLimit
+      ? Math.round(
+          (overview.subscription.serviceSlotsUsed /
+            overview.subscription.serviceLimit) *
+            100,
+        )
+      : 100,
   );
 
   return (
@@ -160,8 +162,9 @@ export function VendorDashboardOverview() {
           <span className="vendor-eyebrow">YOUR SUBSCRIPTION</span>
           <h2>{statusLabel(overview.subscription.currentPlan)} Plan</h2>
           <p>
-            {overview.subscription.serviceSlotsUsed} of{" "}
-            {overview.subscription.serviceLimit} service slots used
+            {overview.subscription.currentPlan === "premium"
+              ? `${overview.subscription.serviceSlotsUsed} active service slots · Unlimited`
+              : `${overview.subscription.serviceSlotsUsed} of ${overview.subscription.serviceLimit} service slots used`}
           </p>
           <div
             aria-label={`${usagePercent}% of service slots used`}
@@ -179,7 +182,11 @@ export function VendorDashboardOverview() {
         </div>
         <div className="vendor-plan-card-mark">
           <CalendarDays aria-hidden="true" size={30} />
-          <span>{overview.subscription.serviceSlotsRemaining} slots left</span>
+          <span>
+            {overview.subscription.serviceSlotsRemaining === null
+              ? "Unlimited"
+              : `${overview.subscription.serviceSlotsRemaining} slots left`}
+          </span>
         </div>
       </section>
 

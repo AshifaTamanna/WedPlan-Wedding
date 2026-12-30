@@ -144,7 +144,7 @@ export function SiteHeader() {
         return;
       }
       closeCustomerMenus();
-      window.location.replace(isAdmin ? "/admin/signin" : "/");
+      window.location.replace("/");
     } catch (error) {
       setSignOutError(
         error instanceof Error ? error.message : "Could not sign out.",

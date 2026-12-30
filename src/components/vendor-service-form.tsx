@@ -293,7 +293,9 @@ export function VendorServiceForm({ serviceId }: { serviceId?: string }) {
           <strong>Service slots</strong>
           <span>
             {subscription
-              ? `${subscription.serviceSlotsUsed} of ${subscription.serviceLimit} used · ${subscription.currentPlan} plan`
+              ? subscription.currentPlan === "premium"
+                ? `${subscription.serviceSlotsUsed} published · Unlimited Premium plan`
+                : `${subscription.serviceSlotsUsed} of ${subscription.serviceLimit} used · Free plan`
               : "Loading subscription information…"}
           </span>
         </div>

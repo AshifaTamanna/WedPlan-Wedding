@@ -36,11 +36,11 @@ export function AdminDashboardLayout({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (isPending || error) return;
     if (!user) {
-      router.replace("/admin/signin");
+      router.replace("/signin");
     } else if (user.isBlocked) {
-      router.replace("/admin/signin");
+      router.replace("/signin");
     } else if (user.role !== "admin") {
-      router.replace("/admin/signin");
+      router.replace("/signin");
     }
   }, [error, isPending, pathname, router, user]);
 
@@ -53,7 +53,7 @@ export function AdminDashboardLayout({ children }: { children: ReactNode }) {
     return <><SiteHeader /><main className="admin-dashboard-loading" aria-busy="true"><div /><div /></main></>;
   }
   if (error || !user || user.role !== "admin" || user.isBlocked) {
-    return <><SiteHeader /><main className="admin-access-error"><h1>Administrator access required</h1><Link href="/admin/signin">Sign in</Link></main></>;
+    return <><SiteHeader /><main className="admin-access-error"><h1>Administrator access required</h1><Link href="/signin">Sign in</Link></main></>;
   }
 
   const displayName = profile?.name || user.name;

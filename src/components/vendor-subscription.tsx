@@ -16,6 +16,7 @@ export function VendorSubscriptionPage() {
   const [subscription, setSubscription] = useState<VendorSubscription | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [isDowngrading, setIsDowngrading] = useState(false);
+  const [isUpgrading, setIsUpgrading] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
 
@@ -41,6 +42,32 @@ export function VendorSubscriptionPage() {
       active = false;
     };
   }, []);
+
+  async function upgrade() {
+    setIsUpgrading(true);
+    setError("");
+    setNotice("");
+    try {
+      const response = await fetch("/api/checkout_sessions", {
+        method: "POST",
+        credentials: "include",
+      });
+      const data = await response.json();
+      if (!response.ok) {
+        setError(data.error ?? "Premium checkout could not be started.");
+        return;
+      }
+      if (!data.url) {
+        setError("Stripe did not return a checkout URL.");
+        return;
+      }
+      window.location.assign(data.url);
+    } catch {
+      setError("Premium checkout could not be started.");
+    } finally {
+      setIsUpgrading(false);
+    }
+  }
 
   async function downgrade() {
     if (
@@ -122,8 +149,9 @@ export function VendorSubscriptionPage() {
           <span className="vendor-eyebrow">CURRENT PLAN</span>
           <h2>{subscription.currentPlan === "free" ? "Free Plan" : "Premium Plan"}</h2>
           <p>
-            {subscription.serviceSlotsUsed} of {subscription.serviceLimit} service
-            slots used · {subscription.serviceSlotsRemaining} remaining
+            {subscription.currentPlan === "premium"
+              ? `${subscription.serviceSlotsUsed} published service slots · Unlimited Premium`
+              : `${subscription.serviceSlotsUsed} of ${subscription.serviceLimit} service slots used · ${subscription.serviceSlotsRemaining ?? 0} remaining`}
           </p>
         </div>
         <div className="vendor-current-plan-validity">
@@ -176,17 +204,29 @@ export function VendorSubscriptionPage() {
             <p className="vendor-plan-price">
               {premium.priceBdt === null
                 ? "Pricing to be announced"
-                : `BDT ${premium.priceBdt.toLocaleString("en-BD")}`}
+                : `${subscription.premiumCurrency || "USD"} ${premium.priceBdt.toLocaleString("en-BD", {
+                    minimumFractionDigits: 2,
+                    maximumFractionDigits: 2,
+                  })}`}
             </p>
             <p className="vendor-plan-description">More room to feature your business and services.</p>
             <ul>
-              <li><Check aria-hidden="true" size={16} /> Up to {premium.serviceLimit} service listings</li>
+              <li><Check aria-hidden="true" size={16} /> Unlimited active service listings</li>
               <li><Check aria-hidden="true" size={16} /> Booking request management</li>
               <li><Check aria-hidden="true" size={16} /> Expanded portfolio slots</li>
             </ul>
             {subscription.currentPlan === "premium" ? (
               <button className="vendor-button vendor-button-primary" disabled type="button">
                 Your Current Plan
+              </button>
+            ) : subscription.paymentAvailable ? (
+              <button
+                className="vendor-button vendor-button-primary"
+                disabled={isUpgrading}
+                onClick={upgrade}
+                type="button"
+              >
+                {isUpgrading ? "Opening checkout…" : "Upgrade to Premium"}
               </button>
             ) : (
               <button className="vendor-button vendor-button-primary" disabled type="button">

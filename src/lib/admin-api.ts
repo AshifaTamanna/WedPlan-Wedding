@@ -133,7 +133,7 @@ export type AdminTransaction = {
   profileImage: string | null;
   plan: string;
   amountBdt: number;
-  status: "successful" | "pending" | "failed";
+  status: "successful" | "pending" | "cancelled" | "failed" | "expired";
   paymentMethod: string;
   gatewayReference: string;
   completedAt: string | null;
@@ -142,7 +142,7 @@ export type AdminTransaction = {
 
 export type AdminTransactionFilters = {
   search?: string;
-  status?: "all" | "successful" | "pending" | "failed";
+  status?: "all" | "successful" | "pending" | "cancelled" | "failed" | "expired";
   plan?: "all" | "free" | "premium";
   date?: "all" | "today" | "7days" | "30days" | "custom";
   startDate?: string;
@@ -163,10 +163,16 @@ export type AdminTransactionsResponse = {
     totalTransactions: number;
     successfulPayments: number;
     pendingPayments: number;
+    cancelledPayments: number;
+    failedPayments: number;
+    expiredPayments: number;
     totalRevenue: number;
   };
   analytics: {
-    statusDistribution: Array<{ name: "Successful" | "Pending" | "Failed"; value: number }>;
+    statusDistribution: Array<{
+      name: "Successful" | "Pending" | "Cancelled" | "Failed" | "Expired";
+      value: number;
+    }>;
     revenue: {
       last7Days: Array<{ label: string; revenue: number }>;
       last30Days: Array<{ label: string; revenue: number }>;
