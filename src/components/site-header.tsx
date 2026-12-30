@@ -3,12 +3,11 @@
 import Link from "next/link";
 import { ChevronDown, Heart, Menu, X } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { authClient } from "@/lib/auth";
 
 export function SiteHeader() {
-  const router = useRouter();
   const pathname = usePathname();
   const isHome = pathname === "/";
   const isServices = pathname.startsWith("/services");
@@ -55,8 +54,7 @@ export function SiteHeader() {
         return;
       }
       closeMenu();
-      router.replace("/");
-      router.refresh();
+      window.location.replace("/");
     } catch (error) {
       setSignOutError(
         error instanceof Error ? error.message : "Could not sign out.",
