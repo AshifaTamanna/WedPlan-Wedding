@@ -301,7 +301,7 @@ export function VendorServiceForm({ serviceId }: { serviceId?: string }) {
       </section>
 
       <p className="vendor-review-notice">
-        Your service will be reviewed by an administrator before appearing publicly.
+        Active services appear publicly immediately. Customers can book an available date; booking dates are exclusive after vendor acceptance.
       </p>
 
       {error && (
@@ -536,7 +536,7 @@ export function VendorServiceForm({ serviceId }: { serviceId?: string }) {
               ? "Submitting…"
               : id
                 ? "Save Changes"
-                : "Submit for Approval"}
+                : "Publish Service"}
           </button>
         </div>
       </form>

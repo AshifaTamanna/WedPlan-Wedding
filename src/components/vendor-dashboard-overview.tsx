@@ -129,7 +129,10 @@ export function VendorDashboardOverview() {
         <div>
           <span className="vendor-eyebrow">YOUR WEDPLAN STUDIO</span>
           <h1>Welcome back, {overview.profile.ownerName}</h1>
-          <p>Manage your wedding business with confidence.</p>
+          <p>
+            Manage your wedding business, track booking requests and grow your
+            services with WedPlan.
+          </p>
         </div>
         <Link className="vendor-button vendor-button-primary" href="/vendor/services/new">
           <Plus aria-hidden="true" size={17} />
@@ -177,6 +180,28 @@ export function VendorDashboardOverview() {
         <div className="vendor-plan-card-mark">
           <CalendarDays aria-hidden="true" size={30} />
           <span>{overview.subscription.serviceSlotsRemaining} slots left</span>
+        </div>
+      </section>
+
+      <section
+        aria-labelledby="vendor-inspiration-heading"
+        className="vendor-inspiration-card"
+      >
+        <div className="vendor-inspiration-copy">
+          <span className="vendor-eyebrow">GROW YOUR STUDIO</span>
+          <h2 id="vendor-inspiration-heading">
+            Showcase Your Wedding Services
+          </h2>
+          <p>
+            Let more couples discover your creativity and exceptional services.
+          </p>
+          <Link
+            className="vendor-button vendor-button-primary"
+            href="/vendor/services"
+          >
+            Manage My Services
+            <ArrowRight aria-hidden="true" size={16} />
+          </Link>
         </div>
       </section>
 

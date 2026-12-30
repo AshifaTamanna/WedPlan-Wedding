@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import {
+  Building2,
   CalendarDays,
   ChevronDown,
   ChevronRight,
@@ -24,11 +25,15 @@ export function SiteHeader() {
   const isCustomerDashboard = pathname.startsWith("/customer");
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isAccountMenuOpen, setIsAccountMenuOpen] = useState(false);
+  const [isVendorMenuOpen, setIsVendorMenuOpen] = useState(false);
   const [signOutError, setSignOutError] = useState("");
   const customerAccountMenuRef = useRef<HTMLDivElement>(null);
   const customerAccountTriggerRef = useRef<HTMLButtonElement>(null);
+  const vendorAccountMenuRef = useRef<HTMLDivElement>(null);
+  const vendorAccountTriggerRef = useRef<HTMLButtonElement>(null);
   const { data: session, isPending } = authClient.useSession();
   const isCustomer = session?.user.role === "customer";
+  const isVendor = session?.user.role === "vendor";
   const navigationLinks: {
     href: string;
     label: string;
@@ -46,19 +51,23 @@ export function SiteHeader() {
             Icon: Heart,
           },
         ]
-      : !session?.user && !isCustomerDashboard
+      : isVendor
         ? [
             {
-              href: pathname === "/" ? "#how-it-works" : "/#how-it-works",
-              label: "How It Works",
-              isActive: false,
+              href: "/vendor/dashboard",
+              label: "Business Management",
+              isActive: pathname.startsWith("/vendor"),
+              Icon: LayoutDashboard,
             },
           ]
+      : !session?.user && !isCustomerDashboard
+        ? []
         : []),
   ];
   const closeMenu = () => setIsMenuOpen(false);
   const closeCustomerMenus = () => {
     setIsAccountMenuOpen(false);
+    setIsVendorMenuOpen(false);
     closeMenu();
   };
 
@@ -88,6 +97,33 @@ export function SiteHeader() {
       document.removeEventListener("keydown", handleEscape);
     };
   }, [isAccountMenuOpen, isCustomer]);
+
+  useEffect(() => {
+    if (!isVendor || !isVendorMenuOpen) return;
+
+    function handleOutsidePointer(event: PointerEvent) {
+      const target = event.target;
+      if (
+        target instanceof Node &&
+        !vendorAccountMenuRef.current?.contains(target)
+      ) {
+        setIsVendorMenuOpen(false);
+      }
+    }
+
+    function handleEscape(event: KeyboardEvent) {
+      if (event.key !== "Escape") return;
+      setIsVendorMenuOpen(false);
+      vendorAccountTriggerRef.current?.focus();
+    }
+
+    document.addEventListener("pointerdown", handleOutsidePointer);
+    document.addEventListener("keydown", handleEscape);
+    return () => {
+      document.removeEventListener("pointerdown", handleOutsidePointer);
+      document.removeEventListener("keydown", handleEscape);
+    };
+  }, [isVendor, isVendorMenuOpen]);
 
   async function handleSignOut() {
     setSignOutError("");
@@ -257,6 +293,77 @@ export function SiteHeader() {
                     <button onClick={handleSignOut} type="button">
                       <LogOut aria-hidden="true" size={17} />
                       Sign Out
+                    </button>
+                    {signOutError && (
+                      <p aria-live="polite" role="status">
+                        {signOutError}
+                      </p>
+                    )}
+                  </div>
+                </div>
+              </div>
+            ) : isVendor ? (
+              <div
+                className="site-account-menu vendor-public-account-menu"
+                ref={vendorAccountMenuRef}
+              >
+                <button
+                  aria-controls="vendor-public-account-dropdown"
+                  aria-expanded={isVendorMenuOpen}
+                  className="site-account-trigger"
+                  onClick={() =>
+                    setIsVendorMenuOpen((isOpen) => !isOpen)
+                  }
+                  ref={vendorAccountTriggerRef}
+                  type="button"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="site-account-avatar"
+                    style={
+                      session.user.image
+                        ? { backgroundImage: `url("${session.user.image}")` }
+                        : undefined
+                    }
+                  >
+                    {!session.user.image &&
+                      session.user.name
+                        .split(/\s+/)
+                        .map((part) => part[0])
+                        .slice(0, 2)
+                        .join("")
+                        .toUpperCase()}
+                  </span>
+                  <span className="site-account-name">{session.user.name}</span>
+                  <ChevronDown aria-hidden="true" size={14} />
+                </button>
+                <div
+                  className="site-account-dropdown is-vendor-account-dropdown"
+                  hidden={!isVendorMenuOpen}
+                  id="vendor-public-account-dropdown"
+                >
+                  <nav aria-label="Vendor account">
+                    <Link
+                      href="/vendor/dashboard"
+                      onClick={closeCustomerMenus}
+                    >
+                      <Building2 aria-hidden="true" size={17} />
+                      <span>Business Management</span>
+                      <ChevronRight aria-hidden="true" size={16} />
+                    </Link>
+                    <Link
+                      href="/vendor/profile"
+                      onClick={closeCustomerMenus}
+                    >
+                      <UserRound aria-hidden="true" size={17} />
+                      <span>My Profile</span>
+                      <ChevronRight aria-hidden="true" size={16} />
+                    </Link>
+                  </nav>
+                  <div className="vendor-public-signout">
+                    <button onClick={handleSignOut} type="button">
+                      <LogOut aria-hidden="true" size={17} />
+                      Logout
                     </button>
                     {signOutError && (
                       <p aria-live="polite" role="status">

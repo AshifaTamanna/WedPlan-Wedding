@@ -13,13 +13,14 @@ import {
   Utensils,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { BrowseServiceCard } from "@/components/browse-service-card";
 import {
-  featuredServices,
   serviceCategoryFilters,
+  type WeddingService,
 } from "@/lib/services";
 import { useCustomerFavorites } from "@/lib/use-customer-favorites";
+import { apiRequest } from "@/lib/api";
 
 const categoryIcons: Record<string, LucideIcon> = {
   Photography: Camera,
@@ -44,13 +45,38 @@ export function ServicesBrowser({
 }: {
   initialCategory: string;
 }) {
-  const services = featuredServices;
+  const [services, setServices] = useState<WeddingService[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [loadError, setLoadError] = useState("");
   const [searchText, setSearchText] = useState("");
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState(initialCategory);
   const [location, setLocation] = useState("");
   const [sortOrder, setSortOrder] = useState("recommended");
   const favorites = useCustomerFavorites();
+
+  useEffect(() => {
+    let active = true;
+    apiRequest<WeddingService[]>("/api/services")
+      .then((data) => {
+        if (active) setServices(data);
+      })
+      .catch((requestError) => {
+        if (active) {
+          setLoadError(
+            requestError instanceof Error
+              ? requestError.message
+              : "Wedding services could not be loaded.",
+          );
+        }
+      })
+      .finally(() => {
+        if (active) setIsLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const locations = useMemo(
     () => [...new Set(services.map((service) => service.location))].sort(),
@@ -139,6 +165,11 @@ export function ServicesBrowser({
       </section>
 
       <div className="services-page-inner">
+        {loadError && (
+          <p className="favorite-action-error" role="alert">
+            {loadError}
+          </p>
+        )}
         {favorites.error && (
           <p className="favorite-action-error" role="alert">
             {favorites.error}
@@ -253,7 +284,12 @@ export function ServicesBrowser({
           className="browse-service-grid"
           id="services-grid"
         >
-          {visibleServices.length > 0 ? (
+          {isLoading ? (
+            <div className="services-empty-state" aria-busy="true">
+              <h2>Loading wedding services</h2>
+              <p>Finding available professionals and venues for you.</p>
+            </div>
+          ) : visibleServices.length > 0 ? (
             visibleServices.map((service) => (
               <BrowseServiceCard
                 isDisabled={
