@@ -7,11 +7,15 @@ export const authClient = createAuthClient({
     inferAdditionalFields({
       user: {
         role: {
-          type: ["customer", "vendor"],
+          type: ["customer", "vendor", "admin"],
           required: true,
         },
         phoneNumber: {
           type: "string",
+          required: false,
+        },
+        isBlocked: {
+          type: "boolean",
           required: false,
         },
         address: {

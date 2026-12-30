@@ -12,18 +12,25 @@ type SiteShellProps = {
 export function SiteShell({ children, footer, header }: SiteShellProps) {
   const pathname = usePathname();
   const isAuthenticationPage =
-    pathname === "/signin" || pathname === "/signup";
+    pathname === "/signin" ||
+    pathname === "/signup" ||
+    pathname === "/admin/signin";
   const isCustomerDashboard = pathname.startsWith("/customer");
   const isVendorArea = pathname.startsWith("/vendor");
+  const isAdminArea = pathname.startsWith("/admin");
 
   return (
     <>
       {!isAuthenticationPage &&
         !isCustomerDashboard &&
         !isVendorArea &&
+        !isAdminArea &&
         header}
       {children}
-      {!isAuthenticationPage && !isVendorArea && footer}
+      {!isAuthenticationPage &&
+        !isVendorArea &&
+        !isAdminArea &&
+        footer}
     </>
   );
 }

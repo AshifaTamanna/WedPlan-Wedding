@@ -34,6 +34,7 @@ export function SiteHeader() {
   const { data: session, isPending } = authClient.useSession();
   const isCustomer = session?.user.role === "customer";
   const isVendor = session?.user.role === "vendor";
+  const isAdmin = session?.user.role === "admin";
   const navigationLinks: {
     href: string;
     label: string;
@@ -42,7 +43,16 @@ export function SiteHeader() {
   }[] = [
     { href: "/", label: "Home", isActive: isHome },
     { href: "/services", label: "Browse Services", isActive: isServices },
-    ...(isCustomer
+    ...(isAdmin
+      ? [
+          {
+            href: "/admin/dashboard",
+            label: "Admin Dashboard",
+            isActive: pathname.startsWith("/admin"),
+            Icon: LayoutDashboard,
+          },
+        ]
+      : isCustomer
       ? [
           {
             href: "/favorites",
@@ -134,7 +144,7 @@ export function SiteHeader() {
         return;
       }
       closeCustomerMenus();
-      window.location.replace("/");
+      window.location.replace(isAdmin ? "/admin/signin" : "/");
     } catch (error) {
       setSignOutError(
         error instanceof Error ? error.message : "Could not sign out.",
@@ -194,7 +204,37 @@ export function SiteHeader() {
         ))}
         <div className="header-actions">
           {session?.user ? (
-            isCustomer ? (
+            isAdmin ? (
+              <details className="site-account-menu">
+                <summary className="site-account-trigger">
+                  <span
+                    aria-hidden="true"
+                    className="site-account-avatar"
+                    style={
+                      session.user.image
+                        ? { backgroundImage: `url("${session.user.image}")` }
+                        : undefined
+                    }
+                  >
+                    {!session.user.image &&
+                      session.user.name
+                        .split(/\s+/)
+                        .map((part) => part[0])
+                        .slice(0, 2)
+                        .join("")
+                        .toUpperCase()}
+                  </span>
+                  <span className="site-account-name">{session.user.name}</span>
+                  <ChevronDown aria-hidden="true" size={14} />
+                </summary>
+                <div className="site-account-dropdown">
+                  <Link href="/admin/dashboard" onClick={closeCustomerMenus}>Admin Dashboard</Link>
+                  <Link href="/admin/profile" onClick={closeCustomerMenus}>Admin Profile</Link>
+                  <button onClick={handleSignOut} type="button">Logout</button>
+                  {signOutError && <p aria-live="polite" role="status">{signOutError}</p>}
+                </div>
+              </details>
+            ) : isCustomer ? (
               <div
                 className="site-account-menu customer-account-menu"
                 ref={customerAccountMenuRef}

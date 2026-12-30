@@ -9,9 +9,10 @@ import { getPostAuthPath } from "@/lib/auth-redirect";
 
 type SignInFormProps = {
   vendorOnly?: boolean;
+  adminOnly?: boolean;
 };
 
-export function SignInForm({ vendorOnly = false }: SignInFormProps) {
+export function SignInForm({ vendorOnly = false, adminOnly = false }: SignInFormProps) {
   const router = useRouter();
   const [showPassword, setShowPassword] = useState(false);
   const [notice, setNotice] = useState("");
@@ -35,11 +36,26 @@ export function SignInForm({ vendorOnly = false }: SignInFormProps) {
         return;
       }
 
+      if (data?.user.isBlocked) {
+        await authClient.signOut();
+        setNotice("This account has been blocked.");
+        return;
+      }
+
       if (vendorOnly && data?.user.role !== "vendor") {
         const { error: signOutError } = await authClient.signOut();
         setNotice(
           signOutError?.message ??
             "This account is not registered as a vendor.",
+        );
+        return;
+      }
+
+      if (adminOnly && data?.user.role !== "admin") {
+        const { error: signOutError } = await authClient.signOut();
+        setNotice(
+          signOutError?.message ??
+            "This account is not registered as an administrator.",
         );
         return;
       }
@@ -65,11 +81,19 @@ export function SignInForm({ vendorOnly = false }: SignInFormProps) {
         </svg>
       </div>
       <header className="signin-heading">
-        <h1>{vendorOnly ? "Vendor Sign In" : "Welcome Back"}</h1>
+        <h1>
+          {adminOnly
+            ? "Administrator Sign In"
+            : vendorOnly
+              ? "Vendor Sign In"
+              : "Welcome Back"}
+        </h1>
         <p>
-          {vendorOnly
-            ? "Sign in to manage your wedding business and booking requests."
-            : "Sign in to manage your wedding bookings, vendor inquiries, and saved services."}
+          {adminOnly
+            ? "Secure access for authorized WedPlan platform administrators."
+            : vendorOnly
+              ? "Sign in to manage your wedding business and booking requests."
+              : "Sign in to manage your wedding bookings, vendor inquiries, and saved services."}
         </p>
       </header>
 
@@ -136,7 +160,7 @@ export function SignInForm({ vendorOnly = false }: SignInFormProps) {
           {isSubmitting ? "Signing In..." : "Sign In"}
         </button>
 
-        {!vendorOnly && (
+        {!vendorOnly && !adminOnly && (
           <>
             <div aria-hidden="true" className="signin-divider">
               <span />
@@ -165,12 +189,14 @@ export function SignInForm({ vendorOnly = false }: SignInFormProps) {
         )}
       </form>
 
-      <p className="signup-prompt">
-        New to WedPlan?{" "}
-        <Link href={vendorOnly ? "/vendor/signup" : "/signup"}>
-          {vendorOnly ? "Register as a Vendor" : "Create an Account"}
-        </Link>
-      </p>
+      {!adminOnly && (
+        <p className="signup-prompt">
+          New to WedPlan?{" "}
+          <Link href={vendorOnly ? "/vendor/signup" : "/signup"}>
+            {vendorOnly ? "Register as a Vendor" : "Create an Account"}
+          </Link>
+        </p>
+      )}
     </div>
   );
 }
