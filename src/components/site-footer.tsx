@@ -7,6 +7,7 @@ import {
   Phone,
   UsersRound,
 } from "lucide-react";
+import { GuestFooterHowItWorksLink } from "@/components/guest-footer-how-it-works-link";
 
 const weddingCategories = [
   "Photography & Videography",
@@ -86,7 +87,7 @@ export function SiteFooter() {
           <h2>Quick Links</h2>
           <Link href="/">Home</Link>
           <Link href="/services">Browse Services</Link>
-          <Link href="/#how-it-works">How It Works</Link>
+          <GuestFooterHowItWorksLink />
           <Link href="/signin">Sign In</Link>
           <Link href="/signup">Vendor Sign Up</Link>
         </nav>

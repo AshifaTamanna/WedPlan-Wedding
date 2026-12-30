@@ -9,6 +9,7 @@ import {
   Heart,
 } from "lucide-react";
 import { useEffect, useState } from "react";
+import { authClient } from "@/lib/auth";
 
 const heroSlides = [
   {
@@ -46,6 +47,9 @@ const heroStatistics = [
 
 export function HomeHero() {
   const [activeSlide, setActiveSlide] = useState(0);
+  const { data: session, isPending } = authClient.useSession();
+  const showHowItWorksLink =
+    !isPending && session?.user.role !== "customer";
 
   useEffect(() => {
     const slideInterval = window.setInterval(() => {
@@ -103,12 +107,11 @@ export function HomeHero() {
             Explore Wedding Services
             <ArrowRight aria-hidden="true" size={17} />
           </Link>
-          <Link
-            className="home-hero-secondary"
-            href="/#how-it-works"
-          >
-            Discover How It Works
-          </Link>
+          {showHowItWorksLink && (
+            <Link className="home-hero-secondary" href="/#how-it-works">
+              Discover How It Works
+            </Link>
+          )}
         </div>
 
         <div

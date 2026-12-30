@@ -2,16 +2,21 @@
 
 import Link from "next/link";
 import { Heart, MapPin } from "lucide-react";
-import { useState } from "react";
 import type { WeddingService } from "@/lib/services";
 
 type ServiceCardProps = {
+  isFavorite: boolean;
+  isDisabled: boolean;
+  onToggleFavorite: () => void;
   service: WeddingService;
 };
 
-export function ServiceCard({ service }: ServiceCardProps) {
-  const [isFavorite, setIsFavorite] = useState(false);
-
+export function ServiceCard({
+  isFavorite,
+  isDisabled,
+  onToggleFavorite,
+  service,
+}: ServiceCardProps) {
   return (
     <article className="service-card">
       <div className="service-card-image">
@@ -25,7 +30,8 @@ export function ServiceCard({ service }: ServiceCardProps) {
           aria-label={`${isFavorite ? "Remove" : "Add"} ${service.name} ${isFavorite ? "from" : "to"} favorites`}
           aria-pressed={isFavorite}
           className={`service-card-favorite${isFavorite ? " is-active" : ""}`}
-          onClick={() => setIsFavorite((favorite) => !favorite)}
+          disabled={isDisabled}
+          onClick={onToggleFavorite}
           type="button"
         >
           <Heart

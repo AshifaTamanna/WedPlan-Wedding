@@ -13,12 +13,13 @@ export function SiteShell({ children, footer, header }: SiteShellProps) {
   const pathname = usePathname();
   const isAuthenticationPage =
     pathname === "/signin" || pathname === "/signup";
+  const isCustomerDashboard = pathname.startsWith("/customer");
 
   return (
     <>
       {!isAuthenticationPage && header}
       {children}
-      {!isAuthenticationPage && footer}
+      {!isAuthenticationPage && !isCustomerDashboard && footer}
     </>
   );
 }

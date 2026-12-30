@@ -1,16 +1,45 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { Eye, EyeOff, LockKeyhole, Mail } from "lucide-react";
+import { authClient } from "@/lib/auth";
+import { getPostAuthPath } from "@/lib/auth-redirect";
 
 export function SignInForm() {
+  const router = useRouter();
   const [showPassword, setShowPassword] = useState(false);
   const [notice, setNotice] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setNotice("Sign in will be available after Better Auth is connected.");
+    setNotice("");
+    setIsSubmitting(true);
+
+    const formData = new FormData(event.currentTarget);
+    try {
+      const { data, error } = await authClient.signIn.email({
+        email: String(formData.get("email")),
+        password: String(formData.get("password")),
+        rememberMe: formData.get("remember") === "on",
+      });
+
+      if (error) {
+        setNotice(error.message ?? "Sign in failed. Please check your details.");
+        return;
+      }
+
+      router.replace(getPostAuthPath(data?.user.role));
+      router.refresh();
+    } catch (error) {
+      setNotice(
+        error instanceof Error ? error.message : "Sign in failed. Please try again.",
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   return (
@@ -81,7 +110,7 @@ export function SignInForm() {
           <button
             className="forgot-password-button"
             onClick={() =>
-              setNotice("Password recovery will be available after auth setup.")
+              setNotice("Password recovery is not configured yet.")
             }
             type="button"
           >
@@ -89,8 +118,8 @@ export function SignInForm() {
           </button>
         </div>
 
-        <button className="signin-submit-button" type="submit">
-          Sign In
+        <button className="signin-submit-button" disabled={isSubmitting} type="submit">
+          {isSubmitting ? "Signing In..." : "Sign In"}
         </button>
 
         <div aria-hidden="true" className="signin-divider">
@@ -102,7 +131,7 @@ export function SignInForm() {
         <button
           className="google-signin-button"
           onClick={() =>
-            setNotice("Google sign in will be available after auth setup.")
+            setNotice("Google sign in is not configured yet.")
           }
           type="button"
         >

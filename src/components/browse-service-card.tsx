@@ -3,12 +3,14 @@ import { Heart, MapPin, Star } from "lucide-react";
 import type { WeddingService } from "@/lib/services";
 
 type BrowseServiceCardProps = {
+  isDisabled?: boolean;
   isFavorite: boolean;
   onToggleFavorite: () => void;
   service: WeddingService;
 };
 
 export function BrowseServiceCard({
+  isDisabled = false,
   isFavorite,
   onToggleFavorite,
   service,
@@ -30,6 +32,7 @@ export function BrowseServiceCard({
           aria-label={`${isFavorite ? "Remove" : "Add"} ${service.name} ${isFavorite ? "from" : "to"} wishlist`}
           aria-pressed={isFavorite}
           className={`browse-service-favorite${isFavorite ? " is-active" : ""}`}
+          disabled={isDisabled}
           onClick={onToggleFavorite}
           type="button"
         >

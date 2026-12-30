@@ -18,14 +18,8 @@ import { BrowseServiceCard } from "@/components/browse-service-card";
 import {
   featuredServices,
   serviceCategoryFilters,
-  type WeddingService,
 } from "@/lib/services";
-
-type ServicesBrowserProps = {
-  errorMessage?: string | null;
-  isLoading?: boolean;
-  services?: WeddingService[];
-};
+import { useCustomerFavorites } from "@/lib/use-customer-favorites";
 
 const categoryIcons: Record<string, LucideIcon> = {
   Photography: Camera,
@@ -45,17 +39,14 @@ const categoryNavigation = [
   })),
 ];
 
-export function ServicesBrowser({
-  errorMessage = null,
-  isLoading = false,
-  services = featuredServices,
-}: ServicesBrowserProps) {
+export function ServicesBrowser() {
+  const services = featuredServices;
   const [searchText, setSearchText] = useState("");
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("");
   const [location, setLocation] = useState("");
   const [sortOrder, setSortOrder] = useState("recommended");
-  const [favoriteIds, setFavoriteIds] = useState<Set<string>>(() => new Set());
+  const favorites = useCustomerFavorites();
 
   const locations = useMemo(
     () => [...new Set(services.map((service) => service.location))].sort(),
@@ -97,20 +88,6 @@ export function ServicesBrowser({
     setSortOrder("recommended");
   }
 
-  function toggleFavorite(serviceId: string) {
-    setFavoriteIds((currentFavorites) => {
-      const nextFavorites = new Set(currentFavorites);
-
-      if (nextFavorites.has(serviceId)) {
-        nextFavorites.delete(serviceId);
-      } else {
-        nextFavorites.add(serviceId);
-      }
-
-      return nextFavorites;
-    });
-  }
-
   return (
     <div className="services-browser">
       <section
@@ -144,6 +121,11 @@ export function ServicesBrowser({
       </section>
 
       <div className="services-page-inner">
+        {favorites.error && (
+          <p className="favorite-action-error" role="alert">
+            {favorites.error}
+          </p>
+        )}
         <form
           aria-label="Search and filter wedding services"
           className="service-filter-panel"
@@ -253,26 +235,17 @@ export function ServicesBrowser({
           className="browse-service-grid"
           id="services-grid"
         >
-          {isLoading ? (
-            <div
-              aria-busy="true"
-              aria-live="polite"
-              className="services-state-panel"
-            >
-              <span aria-hidden="true" className="services-loading-spinner" />
-              <p>Finding the right wedding professionals...</p>
-            </div>
-          ) : errorMessage ? (
-            <div className="services-state-panel services-error-state" role="alert">
-              <h2>We couldn&apos;t load these services</h2>
-              <p>{errorMessage}</p>
-            </div>
-          ) : visibleServices.length > 0 ? (
+          {visibleServices.length > 0 ? (
             visibleServices.map((service) => (
               <BrowseServiceCard
-                isFavorite={favoriteIds.has(service.id)}
+                isDisabled={
+                  favorites.isLoading || favorites.pendingIds.has(service.id)
+                }
+                isFavorite={favorites.favoriteIds.has(service.id)}
                 key={service.id}
-                onToggleFavorite={() => toggleFavorite(service.id)}
+                onToggleFavorite={() =>
+                  void favorites.toggleFavorite(service)
+                }
                 service={service}
               />
             ))

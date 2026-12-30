@@ -10,15 +10,20 @@ import {
   ImagePlus,
 } from "lucide-react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { authClient } from "@/lib/auth";
+import { getPostAuthPath } from "@/lib/auth-redirect";
 
 type AccountRole = "customer" | "vendor";
 
 export function SignUpForm() {
+  const router = useRouter();
   const [role, setRole] = useState<AccountRole | "">("");
   const [photoName, setPhotoName] = useState("");
   const [notice, setNotice] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   function handlePhotoChange(event: ChangeEvent<HTMLInputElement>) {
     const photo = event.currentTarget.files?.[0];
@@ -42,9 +47,40 @@ export function SignUpForm() {
     setNotice("");
   }
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setNotice("Account creation will be available after Better Auth is connected.");
+    setNotice("");
+    if (!role) {
+      setNotice("Choose an account role.");
+      return;
+    }
+
+    setIsSubmitting(true);
+    const formData = new FormData(event.currentTarget);
+    try {
+      const { error } = await authClient.signUp.email({
+        name: String(formData.get("fullName")),
+        email: String(formData.get("email")),
+        password: String(formData.get("password")),
+        role,
+      });
+
+      if (error) {
+        setNotice(error.message ?? "Account creation failed. Please try again.");
+        return;
+      }
+
+      router.replace(getPostAuthPath(role));
+      router.refresh();
+    } catch (error) {
+      setNotice(
+        error instanceof Error
+          ? error.message
+          : "Account creation failed. Please try again.",
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   return (
@@ -189,8 +225,8 @@ export function SignUpForm() {
           </span>
         </div>
 
-        <button className="signup-submit-button" type="submit">
-          Create Account
+        <button className="signup-submit-button" disabled={isSubmitting} type="submit">
+          {isSubmitting ? "Creating Account..." : "Create Account"}
         </button>
 
         <div aria-hidden="true" className="signup-divider">
@@ -202,7 +238,7 @@ export function SignUpForm() {
         <button
           className="signup-google-button"
           onClick={() =>
-            setNotice("Google sign up will be available after auth setup.")
+            setNotice("Google sign up is not configured yet.")
           }
           type="button"
         >

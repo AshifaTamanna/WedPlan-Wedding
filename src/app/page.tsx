@@ -15,8 +15,9 @@ import {
   UsersRound,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
+import { FeaturedServices } from "@/components/featured-services";
+import { GuestHomepageSections } from "@/components/guest-homepage-sections";
 import { HomeHero } from "@/components/home-hero";
-import { ServiceCard } from "@/components/service-card";
 import {
   featuredServices,
   serviceCategoryFilters,
@@ -113,11 +114,7 @@ export default function Home() {
             </Link>
           </div>
 
-          <div className="featured-grid">
-            {featuredServices.map((service) => (
-              <ServiceCard key={service.id} service={service} />
-            ))}
-          </div>
+          <FeaturedServices services={featuredServices} />
         </div>
       </section>
 
@@ -171,63 +168,69 @@ export default function Home() {
         </div>
       </section>
 
-      <section
-        aria-labelledby="benefits-title"
-        className="benefits-section"
-        id="why-wedplan"
-      >
-        <div className="benefits-inner">
-          <div className="centered-section-heading">
-            <h2 id="benefits-title">Why Choose WedPlan?</h2>
-            <p>
-              Designed around calm coordination, transparent pricing, and
-              verified excellence.
-            </p>
-          </div>
+      <GuestHomepageSections>
+        <>
+          <section
+            aria-labelledby="benefits-title"
+            className="benefits-section"
+            id="why-wedplan"
+          >
+            <div className="benefits-inner">
+              <div className="centered-section-heading">
+                <h2 id="benefits-title">Why Choose WedPlan?</h2>
+                <p>
+                  Designed around calm coordination, transparent pricing, and
+                  verified excellence.
+                </p>
+              </div>
 
-          <div className="benefits-grid">
-            {platformBenefits.map(({ title, description, Icon }) => (
-              <article className="benefit-card" key={title}>
-                <span aria-hidden="true" className="benefit-icon">
-                  <Icon size={16} strokeWidth={1.8} />
-                </span>
-                <h3>{title}</h3>
-                <p>{description}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
+              <div className="benefits-grid">
+                {platformBenefits.map(({ title, description, Icon }) => (
+                  <article className="benefit-card" key={title}>
+                    <span aria-hidden="true" className="benefit-icon">
+                      <Icon size={16} strokeWidth={1.8} />
+                    </span>
+                    <h3>{title}</h3>
+                    <p>{description}</p>
+                  </article>
+                ))}
+              </div>
+            </div>
+          </section>
 
-      <section
-        aria-labelledby="how-it-works-title"
-        className="how-it-works-section"
-        id="how-it-works"
-      >
-        <div className="how-it-works-inner">
-          <div className="centered-section-heading">
-            <h2 id="how-it-works-title">How WedPlan Works</h2>
-            <p>Three effortless steps from inspiration to your wedding day.</p>
-          </div>
+          <section
+            aria-labelledby="how-it-works-title"
+            className="how-it-works-section"
+            id="how-it-works"
+          >
+            <div className="how-it-works-inner">
+              <div className="centered-section-heading">
+                <h2 id="how-it-works-title">How WedPlan Works</h2>
+                <p>
+                  Three effortless steps from inspiration to your wedding day.
+                </p>
+              </div>
 
-          <div className="planning-steps">
-            {planningSteps.map(({ number, title, description, Icon }) => (
-              <article className="planning-step-card" key={number}>
-                <div className="planning-step-visual">
-                  <span aria-hidden="true" className="planning-step-icon">
-                    <Icon size={34} strokeWidth={1.6} />
-                  </span>
-                  <span aria-hidden="true" className="planning-step-number">
-                    {number}
-                  </span>
-                </div>
-                <h3>{title}</h3>
-                <p>{description}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
+              <div className="planning-steps">
+                {planningSteps.map(({ number, title, description, Icon }) => (
+                  <article className="planning-step-card" key={number}>
+                    <div className="planning-step-visual">
+                      <span aria-hidden="true" className="planning-step-icon">
+                        <Icon size={34} strokeWidth={1.6} />
+                      </span>
+                      <span aria-hidden="true" className="planning-step-number">
+                        {number}
+                      </span>
+                    </div>
+                    <h3>{title}</h3>
+                    <p>{description}</p>
+                  </article>
+                ))}
+              </div>
+            </div>
+          </section>
+        </>
+      </GuestHomepageSections>
     </main>
   );
 }
