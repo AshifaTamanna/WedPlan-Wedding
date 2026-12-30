@@ -14,7 +14,8 @@ export function SiteShell({ children, footer, header }: SiteShellProps) {
   const isAuthenticationPage =
     pathname === "/signin" ||
     pathname === "/signup" ||
-    pathname === "/admin/signin";
+    pathname === "/admin/signin" ||
+    pathname === "/vendor/signin";
   const isCustomerDashboard = pathname.startsWith("/customer");
   const isVendorArea = pathname.startsWith("/vendor");
   const isAdminArea = pathname.startsWith("/admin");

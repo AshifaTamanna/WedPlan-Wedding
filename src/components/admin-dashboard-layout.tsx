@@ -13,6 +13,7 @@ import {
   X,
 } from "lucide-react";
 import { authClient } from "@/lib/auth";
+import { getRoleDestination } from "@/lib/auth-redirect";
 import { getAdminProfile, type AdminProfile } from "@/lib/admin-api";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
@@ -40,7 +41,7 @@ export function AdminDashboardLayout({ children }: { children: ReactNode }) {
     } else if (user.isBlocked) {
       router.replace("/signin");
     } else if (user.role !== "admin") {
-      router.replace("/signin");
+      router.replace(getRoleDestination(user.role));
     }
   }, [error, isPending, pathname, router, user]);
 

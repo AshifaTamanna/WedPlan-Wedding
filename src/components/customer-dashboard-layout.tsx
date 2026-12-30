@@ -11,6 +11,7 @@ import {
   X,
 } from "lucide-react";
 import { authClient } from "@/lib/auth";
+import { getRoleDestination } from "@/lib/auth-redirect";
 import { SiteHeader } from "@/components/site-header";
 
 const customerNavigation = [
@@ -41,7 +42,7 @@ export function CustomerDashboardLayout({
         `/signin?callbackURL=${encodeURIComponent(pathname || "/customer/dashboard")}`,
       );
     } else if (customerRole !== "customer") {
-      router.replace("/");
+      router.replace(getRoleDestination(customerRole));
     }
   }, [customerId, customerRole, error, isPending, pathname, router]);
 

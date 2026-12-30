@@ -1,8 +1,62 @@
+"use client";
+
 import Link from "next/link";
+import { useEffect } from "react";
+import { useRouter } from "next/navigation";
 import { SignInForm } from "@/components/signin-form";
 import { SignInBackButton } from "@/components/signin-back-button";
+import { authClient } from "@/lib/auth";
+import { getRoleDestination } from "@/lib/auth-redirect";
 
 export default function SignInPage() {
+  const router = useRouter();
+  const { data: session, isPending, error } = authClient.useSession();
+  const user = session?.user;
+
+  useEffect(() => {
+    if (isPending || error) return;
+    if (user) {
+      if (user.isBlocked) {
+        void authClient.signOut();
+        return;
+      }
+      router.replace(getRoleDestination(user.role));
+      router.refresh();
+    }
+  }, [error, isPending, router, user]);
+
+  if (isPending) {
+    return (
+      <main className="signin-page" aria-busy="true">
+        <section className="signin-story">
+          <div className="signin-story-header">
+            <SignInBackButton />
+            <Link aria-label="WedPlan home" className="signin-brand" href="/">
+              WedPlan
+            </Link>
+          </div>
+        </section>
+        <section className="signin-panel">
+          <div className="signin-content">
+            <p>Checking your account...</p>
+          </div>
+        </section>
+      </main>
+    );
+  }
+
+  if (user && !user.isBlocked) {
+    return (
+      <main className="signin-page" aria-busy="true">
+        <section className="signin-panel">
+          <div className="signin-content">
+            <p>Opening your dashboard...</p>
+          </div>
+        </section>
+      </main>
+    );
+  }
+
   return (
     <main className="signin-page">
       <section aria-label="Welcome to WedPlan" className="signin-story">

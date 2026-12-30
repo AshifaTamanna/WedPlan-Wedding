@@ -446,7 +446,7 @@ export function SignUpForm({ vendorOnly = false }: SignUpFormProps) {
 
       <p className="signup-signin-prompt">
         Already have an account?{" "}
-        <Link href={vendorOnly ? "/vendor/signin" : "/signin"}>
+        <Link href="/signin">
           Sign In
         </Link>
       </p>

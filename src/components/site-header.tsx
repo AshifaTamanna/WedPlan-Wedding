@@ -27,6 +27,7 @@ export function SiteHeader() {
   const [isAccountMenuOpen, setIsAccountMenuOpen] = useState(false);
   const [isVendorMenuOpen, setIsVendorMenuOpen] = useState(false);
   const [signOutError, setSignOutError] = useState("");
+  const [isSigningOut, setIsSigningOut] = useState(false);
   const customerAccountMenuRef = useRef<HTMLDivElement>(null);
   const customerAccountTriggerRef = useRef<HTMLButtonElement>(null);
   const vendorAccountMenuRef = useRef<HTMLDivElement>(null);
@@ -136,11 +137,14 @@ export function SiteHeader() {
   }, [isVendor, isVendorMenuOpen]);
 
   async function handleSignOut() {
+    if (isSigningOut) return;
+    setIsSigningOut(true);
     setSignOutError("");
     try {
       const { error } = await authClient.signOut();
       if (error) {
         setSignOutError(error.message ?? "Could not sign out. Please try again.");
+        setIsSigningOut(false);
         return;
       }
       closeCustomerMenus();
@@ -149,6 +153,7 @@ export function SiteHeader() {
       setSignOutError(
         error instanceof Error ? error.message : "Could not sign out.",
       );
+      setIsSigningOut(false);
     }
   }
 
@@ -230,7 +235,9 @@ export function SiteHeader() {
                 <div className="site-account-dropdown">
                   <Link href="/admin/dashboard" onClick={closeCustomerMenus}>Admin Dashboard</Link>
                   <Link href="/admin/profile" onClick={closeCustomerMenus}>Admin Profile</Link>
-                  <button onClick={handleSignOut} type="button">Logout</button>
+                  <button disabled={isSigningOut} onClick={handleSignOut} type="button">
+                    {isSigningOut ? "Signing Out..." : "Logout"}
+                  </button>
                   {signOutError && <p aria-live="polite" role="status">{signOutError}</p>}
                 </div>
               </details>
@@ -330,9 +337,9 @@ export function SiteHeader() {
                     </Link>
                   </nav>
                   <div className="customer-account-signout">
-                    <button onClick={handleSignOut} type="button">
+                    <button disabled={isSigningOut} onClick={handleSignOut} type="button">
                       <LogOut aria-hidden="true" size={17} />
-                      Sign Out
+                      {isSigningOut ? "Signing Out..." : "Sign Out"}
                     </button>
                     {signOutError && (
                       <p aria-live="polite" role="status">
@@ -401,9 +408,9 @@ export function SiteHeader() {
                     </Link>
                   </nav>
                   <div className="vendor-public-signout">
-                    <button onClick={handleSignOut} type="button">
+                    <button disabled={isSigningOut} onClick={handleSignOut} type="button">
                       <LogOut aria-hidden="true" size={17} />
-                      Logout
+                      {isSigningOut ? "Signing Out..." : "Logout"}
                     </button>
                     {signOutError && (
                       <p aria-live="polite" role="status">
@@ -437,8 +444,8 @@ export function SiteHeader() {
                   <ChevronDown aria-hidden="true" size={14} />
                 </summary>
                 <div className="site-account-dropdown">
-                  <button onClick={handleSignOut} type="button">
-                    Logout
+                  <button disabled={isSigningOut} onClick={handleSignOut} type="button">
+                    {isSigningOut ? "Signing Out..." : "Logout"}
                   </button>
                   {signOutError && (
                     <p aria-live="polite" role="status">

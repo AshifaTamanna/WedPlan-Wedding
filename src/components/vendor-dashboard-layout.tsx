@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 import { authClient } from "@/lib/auth";
+import { getRoleDestination } from "@/lib/auth-redirect";
 import { getVendorProfile, type VendorProfile } from "@/lib/vendor-api";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -59,7 +60,7 @@ export function VendorDashboardLayout({
     if (!user) {
       router.replace("/signin");
     } else if (user.role !== "vendor") {
-      router.replace("/");
+      router.replace(getRoleDestination(user.role));
     }
   }, [error, isPending, pathname, router, user]);
 
