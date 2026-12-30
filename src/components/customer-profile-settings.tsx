@@ -192,194 +192,218 @@ function CustomerProfileForm({
         </p>
       )}
 
-      <section aria-labelledby="profile-details-heading" className="customer-profile-card">
-        <div className="customer-profile-card-heading">
-          <span className="customer-profile-heading-icon">
-            <UserRound aria-hidden="true" size={19} />
+      <div className="customer-profile-layout">
+        <section
+          aria-label="Customer profile photo"
+          className="customer-profile-photo-card"
+        >
+          <span
+            aria-hidden="true"
+            className="customer-profile-photo"
+            style={
+              displayedPhoto
+                ? { backgroundImage: `url("${displayedPhoto}")` }
+                : undefined
+            }
+          >
+            {!displayedPhoto && initials}
           </span>
-          <div>
-            <h2 id="profile-details-heading">Personal Information</h2>
-            <p>Your profile is only editable by you.</p>
-          </div>
-        </div>
-
-        <form className="customer-profile-form" onSubmit={handleProfileSave}>
-          <div className="customer-photo-editor">
-            <span
-              aria-hidden="true"
-              className="customer-profile-photo"
-              style={
-                displayedPhoto
-                  ? { backgroundImage: `url("${displayedPhoto}")` }
-                  : undefined
-              }
-            >
-              {!displayedPhoto && initials}
-            </span>
-            <div>
-              <strong>Profile photo</strong>
-              <p>JPG or PNG, up to 2 MB.</p>
-              <div className="customer-photo-actions">
-                <button
-                  className="customer-secondary-button"
-                  onClick={() => photoInput.current?.click()}
-                  type="button"
-                >
-                  <Camera aria-hidden="true" size={15} />
-                  Change Photo
-                </button>
-                {displayedPhoto && (
-                  <button
-                    className="customer-filter-clear"
-                    onClick={() => setPhoto(null)}
-                    type="button"
-                  >
-                    Remove
-                  </button>
-                )}
-              </div>
-            </div>
-            <input
-              accept="image/jpeg,image/png"
-              aria-label="Choose profile photo"
-              className="customer-photo-input"
-              onChange={handlePhotoChange}
-              ref={photoInput}
-              type="file"
-            />
-          </div>
-
-          <div className="customer-profile-fields">
-            <label>
-              Full Name
-              <input
-                autoComplete="name"
-                onChange={(event) => setName(event.target.value)}
-                required
-                value={name}
-              />
-            </label>
-            <label>
-              Email Address
-              <input autoComplete="email" readOnly value={user.email} />
-              <span className="customer-field-help">
-                Email changes require verification and are not available here.
-              </span>
-            </label>
-            <label>
-              Phone Number
-              <input
-                autoComplete="tel"
-                onChange={(event) => setPhoneNumber(event.target.value)}
-                placeholder="Add your phone number"
-                type="tel"
-                value={phoneNumber}
-              />
-            </label>
-            <label className="customer-profile-address">
-              Address
-              <textarea
-                autoComplete="street-address"
-                onChange={(event) => setAddress(event.target.value)}
-                placeholder="Add your address"
-                rows={3}
-                value={address}
-              />
-            </label>
-          </div>
-
-          <div className="customer-profile-form-actions">
+          <span className="customer-profile-card-eyebrow">WEDPLAN MEMBER</span>
+          <h2>{user.name}</h2>
+          <p className="customer-profile-role">
+            {user.role.charAt(0).toUpperCase() + user.role.slice(1)} Account
+          </p>
+          <div className="customer-photo-actions">
             <button
               className="customer-secondary-button"
-              disabled={isSaving}
-              onClick={resetProfile}
+              onClick={() => photoInput.current?.click()}
               type="button"
             >
-              Cancel
+              <Camera aria-hidden="true" size={15} />
+              Change Photo
             </button>
-            <button
-              className="customer-primary-button"
-              disabled={isSaving || !name.trim()}
-              type="submit"
-            >
-              <Save aria-hidden="true" size={16} />
-              {isSaving ? "Saving..." : "Save Changes"}
-            </button>
-          </div>
-        </form>
-      </section>
-
-      <section aria-labelledby="change-password-heading" className="customer-profile-card">
-        <div className="customer-profile-card-heading">
-          <span className="customer-profile-heading-icon">
-            <LockKeyhole aria-hidden="true" size={19} />
-          </span>
-          <div>
-            <h2 id="change-password-heading">Password &amp; Security</h2>
-            <p>Choose a strong password to protect your account.</p>
-          </div>
-        </div>
-        {!passwordFormOpen ? (
-          <button
-            className="customer-secondary-button"
-            onClick={() => setPasswordFormOpen(true)}
-            type="button"
-          >
-            Change Password
-          </button>
-        ) : (
-          <form className="customer-password-form" onSubmit={handlePasswordChange}>
-            <label>
-              Current Password
-              <input
-                autoComplete="current-password"
-                onChange={(event) => setCurrentPassword(event.target.value)}
-                required
-                type="password"
-                value={currentPassword}
-              />
-            </label>
-            <label>
-              New Password
-              <input
-                autoComplete="new-password"
-                minLength={8}
-                onChange={(event) => setNewPassword(event.target.value)}
-                required
-                type="password"
-                value={newPassword}
-              />
-            </label>
-            <label>
-              Confirm New Password
-              <input
-                autoComplete="new-password"
-                onChange={(event) => setConfirmPassword(event.target.value)}
-                required
-                type="password"
-                value={confirmPassword}
-              />
-            </label>
-            <div className="customer-profile-form-actions">
+            {displayedPhoto && (
               <button
-                className="customer-secondary-button"
-                disabled={isChangingPassword}
-                onClick={() => setPasswordFormOpen(false)}
+                className="customer-filter-clear"
+                onClick={() => setPhoto(null)}
                 type="button"
               >
-                Cancel
+                Remove
               </button>
-              <button
-                className="customer-primary-button"
-                disabled={isChangingPassword}
-                type="submit"
-              >
-                {isChangingPassword ? "Updating..." : "Update Password"}
-              </button>
+            )}
+          </div>
+          <p className="customer-profile-photo-help">JPG or PNG, up to 2 MB.</p>
+          <input
+            accept="image/jpeg,image/png"
+            aria-label="Choose profile photo"
+            className="customer-photo-input"
+            onChange={handlePhotoChange}
+            ref={photoInput}
+            type="file"
+          />
+          <span aria-hidden="true" className="customer-profile-flower">
+            ✳
+          </span>
+        </section>
+
+        <div className="customer-profile-main">
+          <section
+            aria-labelledby="profile-details-heading"
+            className="customer-profile-card"
+          >
+            <div className="customer-profile-card-heading">
+              <span className="customer-profile-heading-icon">
+                <UserRound aria-hidden="true" size={19} />
+              </span>
+              <div>
+                <h2 id="profile-details-heading">Personal Information</h2>
+                <p>Your profile is only editable by you.</p>
+              </div>
             </div>
-          </form>
-        )}
-      </section>
+
+            <form
+              className="customer-profile-form"
+              onSubmit={handleProfileSave}
+            >
+              <div className="customer-profile-fields">
+                <label>
+                  Full Name
+                  <input
+                    autoComplete="name"
+                    onChange={(event) => setName(event.target.value)}
+                    required
+                    value={name}
+                  />
+                </label>
+                <label>
+                  Email Address
+                  <input autoComplete="email" readOnly value={user.email} />
+                  <span className="customer-field-help">
+                    Email changes require verification and are not available here.
+                  </span>
+                </label>
+                <label>
+                  Phone Number
+                  <input
+                    autoComplete="tel"
+                    onChange={(event) => setPhoneNumber(event.target.value)}
+                    placeholder="Add your phone number"
+                    type="tel"
+                    value={phoneNumber}
+                  />
+                </label>
+                <label className="customer-profile-address">
+                  Address
+                  <textarea
+                    autoComplete="street-address"
+                    onChange={(event) => setAddress(event.target.value)}
+                    placeholder="Add your address"
+                    rows={3}
+                    value={address}
+                  />
+                </label>
+              </div>
+
+              <div className="customer-profile-form-actions">
+                <button
+                  className="customer-secondary-button"
+                  disabled={isSaving}
+                  onClick={resetProfile}
+                  type="button"
+                >
+                  Cancel
+                </button>
+                <button
+                  className="customer-primary-button"
+                  disabled={isSaving || !name.trim()}
+                  type="submit"
+                >
+                  <Save aria-hidden="true" size={16} />
+                  {isSaving ? "Saving..." : "Save Changes"}
+                </button>
+              </div>
+            </form>
+          </section>
+
+          <section
+            aria-labelledby="change-password-heading"
+            className="customer-profile-card"
+          >
+            <div className="customer-profile-card-heading">
+              <span className="customer-profile-heading-icon">
+                <LockKeyhole aria-hidden="true" size={19} />
+              </span>
+              <div>
+                <h2 id="change-password-heading">Password &amp; Security</h2>
+                <p>Choose a strong password to protect your account.</p>
+              </div>
+            </div>
+            {!passwordFormOpen ? (
+              <button
+                className="customer-secondary-button"
+                onClick={() => setPasswordFormOpen(true)}
+                type="button"
+              >
+                Change Password
+              </button>
+            ) : (
+              <form
+                className="customer-password-form"
+                onSubmit={handlePasswordChange}
+              >
+                <label>
+                  Current Password
+                  <input
+                    autoComplete="current-password"
+                    onChange={(event) => setCurrentPassword(event.target.value)}
+                    required
+                    type="password"
+                    value={currentPassword}
+                  />
+                </label>
+                <label>
+                  New Password
+                  <input
+                    autoComplete="new-password"
+                    minLength={8}
+                    onChange={(event) => setNewPassword(event.target.value)}
+                    required
+                    type="password"
+                    value={newPassword}
+                  />
+                </label>
+                <label>
+                  Confirm New Password
+                  <input
+                    autoComplete="new-password"
+                    onChange={(event) => setConfirmPassword(event.target.value)}
+                    required
+                    type="password"
+                    value={confirmPassword}
+                  />
+                </label>
+                <div className="customer-profile-form-actions">
+                  <button
+                    className="customer-secondary-button"
+                    disabled={isChangingPassword}
+                    onClick={() => setPasswordFormOpen(false)}
+                    type="button"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    className="customer-primary-button"
+                    disabled={isChangingPassword}
+                    type="submit"
+                  >
+                    {isChangingPassword ? "Updating..." : "Update Password"}
+                  </button>
+                </div>
+              </form>
+            )}
+          </section>
+        </div>
+      </div>
     </div>
   );
 }

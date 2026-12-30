@@ -34,6 +34,7 @@ const categoryIcons: Record<string, LucideIcon> = {
 
 const serviceCategories = serviceCategoryFilters.map((category) => ({
   name: category.label,
+  value: category.value,
   Icon: categoryIcons[category.value] ?? Sparkles,
 }));
 
@@ -143,11 +144,11 @@ export default function Home() {
           </div>
 
           <div className="category-grid">
-            {serviceCategories.map(({ name, Icon }) => (
+            {serviceCategories.map(({ name, value, Icon }) => (
               <Link
                 aria-label={`Explore ${name}`}
                 className="category-card"
-                href={`/services?category=${encodeURIComponent(name)}`}
+                href={`/services?category=${encodeURIComponent(value)}`}
                 key={name}
               >
                 <Icon

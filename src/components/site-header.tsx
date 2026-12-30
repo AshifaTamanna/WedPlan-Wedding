@@ -12,9 +12,10 @@ export function SiteHeader() {
   const pathname = usePathname();
   const isHome = pathname === "/";
   const isServices = pathname.startsWith("/services");
+  const isCustomerDashboard = pathname.startsWith("/customer");
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [signOutError, setSignOutError] = useState("");
-  const { data: session } = authClient.useSession();
+  const { data: session, isPending } = authClient.useSession();
   const isCustomer = session?.user.role === "customer";
   const navigationLinks: {
     href: string;
@@ -33,7 +34,7 @@ export function SiteHeader() {
             Icon: Heart,
           },
         ]
-      : !session?.user
+      : !session?.user && !isCustomerDashboard
         ? [
             {
               href: pathname === "/" ? "#how-it-works" : "/#how-it-works",
@@ -64,7 +65,9 @@ export function SiteHeader() {
   }
 
   return (
-    <header className="site-header">
+    <header
+      className={`site-header${isCustomerDashboard ? " is-customer-dashboard-header" : ""}`}
+    >
       <Link aria-label="WedPlan home" className="site-brand" href="/">
         <svg
           aria-hidden="true"
@@ -159,7 +162,7 @@ export function SiteHeader() {
                 )}
               </div>
             </details>
-          ) : (
+          ) : isCustomerDashboard && isPending ? null : (
             <>
               <Link className="header-sign-in" href="/signin" onClick={closeMenu}>
                 Sign In

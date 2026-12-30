@@ -17,9 +17,9 @@ export function SiteShell({ children, footer, header }: SiteShellProps) {
 
   return (
     <>
-      {!isAuthenticationPage && header}
+      {!isAuthenticationPage && !isCustomerDashboard && header}
       {children}
-      {!isAuthenticationPage && !isCustomerDashboard && footer}
+      {!isAuthenticationPage && footer}
     </>
   );
 }

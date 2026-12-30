@@ -39,11 +39,15 @@ const categoryNavigation = [
   })),
 ];
 
-export function ServicesBrowser() {
+export function ServicesBrowser({
+  initialCategory,
+}: {
+  initialCategory: string;
+}) {
   const services = featuredServices;
   const [searchText, setSearchText] = useState("");
   const [query, setQuery] = useState("");
-  const [category, setCategory] = useState("");
+  const [category, setCategory] = useState(initialCategory);
   const [location, setLocation] = useState("");
   const [sortOrder, setSortOrder] = useState("recommended");
   const favorites = useCustomerFavorites();
@@ -80,10 +84,24 @@ export function ServicesBrowser() {
     return filteredServices;
   }, [category, location, query, services, sortOrder]);
 
+  function updateCategory(nextCategory: string) {
+    setCategory(nextCategory);
+
+    const searchParams = new URLSearchParams(window.location.search);
+    if (nextCategory) {
+      searchParams.set("category", nextCategory);
+    } else {
+      searchParams.delete("category");
+    }
+    const queryString = searchParams.toString();
+    const nextUrl = `${window.location.pathname}${queryString ? `?${queryString}` : ""}${window.location.hash}`;
+    window.history.replaceState(null, "", nextUrl);
+  }
+
   function clearFilters() {
     setSearchText("");
     setQuery("");
-    setCategory("");
+    updateCategory("");
     setLocation("");
     setSortOrder("recommended");
   }
@@ -152,7 +170,7 @@ export function ServicesBrowser() {
               <span>Category</span>
               <select
                 className="service-filter-control"
-                onChange={(event) => setCategory(event.target.value)}
+                onChange={(event) => updateCategory(event.target.value)}
                 value={category}
               >
                 <option value="">All Categories</option>
@@ -221,7 +239,7 @@ export function ServicesBrowser() {
               aria-pressed={category === value}
               className={`browse-category-button${category === value ? " is-active" : ""}`}
               key={value || "all"}
-              onClick={() => setCategory(value)}
+              onClick={() => updateCategory(value)}
               type="button"
             >
               <Icon aria-hidden="true" size={17} strokeWidth={1.7} />

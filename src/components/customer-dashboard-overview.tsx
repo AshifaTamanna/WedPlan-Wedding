@@ -170,6 +170,33 @@ export function CustomerDashboardOverview() {
       </section>
 
       <section
+        aria-labelledby="customer-promo-heading"
+        className="customer-promo-card"
+      >
+        <div className="customer-promo-copy">
+          <span className="customer-section-kicker">A LITTLE INSPIRATION</span>
+          <h2 id="customer-promo-heading">
+            Find the place where your forever begins.
+          </h2>
+          <p>
+            Discover charming venues and thoughtful details for a celebration
+            that feels unmistakably yours.
+          </p>
+          <Link className="customer-primary-button" href="/services">
+            Explore wedding services <ArrowRight aria-hidden="true" size={16} />
+          </Link>
+        </div>
+        <div
+          aria-label="Romantic wedding venue surrounded by garden flowers"
+          className="customer-promo-image"
+          role="img"
+        />
+        <span aria-hidden="true" className="customer-promo-flower">
+          ✳
+        </span>
+      </section>
+
+      <section
         aria-labelledby="recent-bookings-heading"
         className="customer-section-card"
       >
