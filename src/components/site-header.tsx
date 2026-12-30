@@ -1,10 +1,20 @@
 "use client";
 
 import Link from "next/link";
-import { ChevronDown, Heart, Menu, X } from "lucide-react";
+import {
+  CalendarDays,
+  ChevronDown,
+  ChevronRight,
+  Heart,
+  LayoutDashboard,
+  LogOut,
+  Menu,
+  UserRound,
+  X,
+} from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { authClient } from "@/lib/auth";
 
 export function SiteHeader() {
@@ -13,7 +23,10 @@ export function SiteHeader() {
   const isServices = pathname.startsWith("/services");
   const isCustomerDashboard = pathname.startsWith("/customer");
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isAccountMenuOpen, setIsAccountMenuOpen] = useState(false);
   const [signOutError, setSignOutError] = useState("");
+  const customerAccountMenuRef = useRef<HTMLDivElement>(null);
+  const customerAccountTriggerRef = useRef<HTMLButtonElement>(null);
   const { data: session, isPending } = authClient.useSession();
   const isCustomer = session?.user.role === "customer";
   const navigationLinks: {
@@ -44,6 +57,37 @@ export function SiteHeader() {
         : []),
   ];
   const closeMenu = () => setIsMenuOpen(false);
+  const closeCustomerMenus = () => {
+    setIsAccountMenuOpen(false);
+    closeMenu();
+  };
+
+  useEffect(() => {
+    if (!isCustomer || !isAccountMenuOpen) return;
+
+    function handleOutsidePointer(event: PointerEvent) {
+      const target = event.target;
+      if (
+        target instanceof Node &&
+        !customerAccountMenuRef.current?.contains(target)
+      ) {
+        setIsAccountMenuOpen(false);
+      }
+    }
+
+    function handleEscape(event: KeyboardEvent) {
+      if (event.key !== "Escape") return;
+      setIsAccountMenuOpen(false);
+      customerAccountTriggerRef.current?.focus();
+    }
+
+    document.addEventListener("pointerdown", handleOutsidePointer);
+    document.addEventListener("keydown", handleEscape);
+    return () => {
+      document.removeEventListener("pointerdown", handleOutsidePointer);
+      document.removeEventListener("keydown", handleEscape);
+    };
+  }, [isAccountMenuOpen, isCustomer]);
 
   async function handleSignOut() {
     setSignOutError("");
@@ -53,7 +97,7 @@ export function SiteHeader() {
         setSignOutError(error.message ?? "Could not sign out. Please try again.");
         return;
       }
-      closeMenu();
+      closeCustomerMenus();
       window.location.replace("/");
     } catch (error) {
       setSignOutError(
@@ -114,52 +158,149 @@ export function SiteHeader() {
         ))}
         <div className="header-actions">
           {session?.user ? (
-            <details className="site-account-menu">
-              <summary className="site-account-trigger">
-                <span
-                  aria-hidden="true"
-                  className="site-account-avatar"
-                  style={
-                    session.user.image
-                      ? { backgroundImage: `url("${session.user.image}")` }
-                      : undefined
+            isCustomer ? (
+              <div
+                className="site-account-menu customer-account-menu"
+                ref={customerAccountMenuRef}
+              >
+                <button
+                  aria-controls="customer-account-dropdown"
+                  aria-expanded={isAccountMenuOpen}
+                  className="site-account-trigger"
+                  onClick={() =>
+                    setIsAccountMenuOpen((isOpen) => !isOpen)
                   }
+                  ref={customerAccountTriggerRef}
+                  type="button"
                 >
-                  {!session.user.image &&
-                    session.user.name
-                      .split(/\s+/)
-                      .map((part) => part[0])
-                      .slice(0, 2)
-                      .join("")
-                      .toUpperCase()}
-                </span>
-                <span className="site-account-name">{session.user.name}</span>
-                <ChevronDown aria-hidden="true" size={14} />
-              </summary>
-              <div className="site-account-dropdown">
-                {isCustomer && (
-                  <>
-                    <Link href="/customer/dashboard" onClick={closeMenu}>
-                      Dashboard
-                    </Link>
-                    <Link href="/customer/bookings" onClick={closeMenu}>
-                      My Bookings
-                    </Link>
-                    <Link href="/customer/profile" onClick={closeMenu}>
-                      Profile Settings
-                    </Link>
-                  </>
-                )}
-                <button onClick={handleSignOut} type="button">
-                  Logout
+                  <span
+                    aria-hidden="true"
+                    className="site-account-avatar"
+                    style={
+                      session.user.image
+                        ? { backgroundImage: `url("${session.user.image}")` }
+                        : undefined
+                    }
+                  >
+                    {!session.user.image &&
+                      session.user.name
+                        .split(/\s+/)
+                        .map((part) => part[0])
+                        .slice(0, 2)
+                        .join("")
+                        .toUpperCase()}
+                  </span>
+                  <span className="site-account-name">{session.user.name}</span>
+                  <ChevronDown aria-hidden="true" size={14} />
                 </button>
-                {signOutError && (
-                  <p aria-live="polite" role="status">
-                    {signOutError}
-                  </p>
-                )}
+                <div
+                  className="site-account-dropdown is-customer-account-dropdown"
+                  hidden={!isAccountMenuOpen}
+                  id="customer-account-dropdown"
+                >
+                  <div className="customer-account-profile">
+                    <span
+                      aria-hidden="true"
+                      className="customer-account-menu-avatar"
+                      style={
+                        session.user.image
+                          ? {
+                              backgroundImage: `url("${session.user.image}")`,
+                            }
+                          : undefined
+                      }
+                    >
+                      {!session.user.image &&
+                        session.user.name
+                          .split(/\s+/)
+                          .map((part) => part[0])
+                          .slice(0, 2)
+                          .join("")
+                          .toUpperCase()}
+                      <span className="customer-account-active-indicator" />
+                    </span>
+                    <span className="customer-account-profile-copy">
+                      <strong>{session.user.name}</strong>
+                      <span>Customer Account</span>
+                    </span>
+                  </div>
+                  <nav
+                    aria-label="Customer account"
+                    className="customer-account-links"
+                  >
+                    <Link
+                      href="/customer/dashboard"
+                      onClick={closeCustomerMenus}
+                    >
+                      <LayoutDashboard aria-hidden="true" size={18} />
+                      <span>My Dashboard</span>
+                      <ChevronRight aria-hidden="true" size={16} />
+                    </Link>
+                    <Link
+                      href="/customer/bookings"
+                      onClick={closeCustomerMenus}
+                    >
+                      <CalendarDays aria-hidden="true" size={18} />
+                      <span>My Bookings</span>
+                      <ChevronRight aria-hidden="true" size={16} />
+                    </Link>
+                    <Link
+                      href="/customer/profile"
+                      onClick={closeCustomerMenus}
+                    >
+                      <UserRound aria-hidden="true" size={18} />
+                      <span>Profile Settings</span>
+                      <ChevronRight aria-hidden="true" size={16} />
+                    </Link>
+                  </nav>
+                  <div className="customer-account-signout">
+                    <button onClick={handleSignOut} type="button">
+                      <LogOut aria-hidden="true" size={17} />
+                      Sign Out
+                    </button>
+                    {signOutError && (
+                      <p aria-live="polite" role="status">
+                        {signOutError}
+                      </p>
+                    )}
+                  </div>
+                </div>
               </div>
-            </details>
+            ) : (
+              <details className="site-account-menu">
+                <summary className="site-account-trigger">
+                  <span
+                    aria-hidden="true"
+                    className="site-account-avatar"
+                    style={
+                      session.user.image
+                        ? { backgroundImage: `url("${session.user.image}")` }
+                        : undefined
+                    }
+                  >
+                    {!session.user.image &&
+                      session.user.name
+                        .split(/\s+/)
+                        .map((part) => part[0])
+                        .slice(0, 2)
+                        .join("")
+                        .toUpperCase()}
+                  </span>
+                  <span className="site-account-name">{session.user.name}</span>
+                  <ChevronDown aria-hidden="true" size={14} />
+                </summary>
+                <div className="site-account-dropdown">
+                  <button onClick={handleSignOut} type="button">
+                    Logout
+                  </button>
+                  {signOutError && (
+                    <p aria-live="polite" role="status">
+                      {signOutError}
+                    </p>
+                  )}
+                </div>
+              </details>
+            )
           ) : isCustomerDashboard && isPending ? null : (
             <>
               <Link className="header-sign-in" href="/signin" onClick={closeMenu}>

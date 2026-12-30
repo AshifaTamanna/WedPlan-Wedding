@@ -6214,9 +6214,10 @@
 }
 
 .customer-booking-actions {
-  display: grid;
-  justify-items: start;
-  gap: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
 }
 
 .customer-booking-action,
@@ -6230,8 +6231,9 @@
   color: #52746a;
   cursor: pointer;
   font: inherit;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 650;
+  white-space: nowrap;
 }
 
 .customer-booking-cancel {
@@ -8129,5 +8131,203 @@
   .customer-sidebar-navigation,
   .customer-sidebar-backdrop {
     animation: none;
+  }
+}
+
+.customer-account-menu .site-account-trigger {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+}
+
+.site-account-dropdown.is-customer-account-dropdown {
+  width: min(270px, calc(100vw - 28px));
+  min-width: 250px;
+  gap: 0;
+  padding: 10px;
+  border: 1px solid #e5d5b8;
+  border-radius: 18px;
+  background: #fffdf9;
+  box-shadow:
+    0 22px 48px rgb(38 48 41 / 16%),
+    0 4px 12px rgb(38 48 41 / 7%);
+  animation: customer-account-menu-enter 180ms ease-out both;
+  transform-origin: top right;
+}
+
+.site-account-dropdown.is-customer-account-dropdown[hidden] {
+  display: none;
+}
+
+.customer-account-profile {
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr);
+  align-items: center;
+  gap: 11px;
+  padding: 7px 7px 14px;
+  border-bottom: 1px solid #eee5d5;
+}
+
+.customer-account-menu-avatar {
+  position: relative;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 1px solid #d8b66a;
+  border-radius: 50%;
+  background-color: #f1e8d8;
+  background-position: center;
+  background-size: cover;
+  color: #064e42;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.customer-account-active-indicator {
+  position: absolute;
+  right: -1px;
+  bottom: 0;
+  width: 12px;
+  height: 12px;
+  border: 2px solid #fffdf9;
+  border-radius: 50%;
+  background: #2f8b61;
+}
+
+.customer-account-profile-copy {
+  display: grid;
+  min-width: 0;
+  gap: 4px;
+}
+
+.customer-account-profile-copy strong {
+  overflow: hidden;
+  color: #303633;
+  font-size: 13px;
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.customer-account-profile-copy > span {
+  color: #758477;
+  font-size: 11px;
+}
+
+.customer-account-links {
+  display: grid;
+  gap: 3px;
+  padding: 9px 0;
+}
+
+.site-account-dropdown.is-customer-account-dropdown .customer-account-links a {
+  display: grid;
+  min-height: 43px;
+  grid-template-columns: 20px minmax(0, 1fr) 16px;
+  align-items: center;
+  gap: 10px;
+  padding: 0 10px;
+  border-radius: 10px;
+  color: #303633;
+  font-size: 12px;
+  font-weight: 500;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
+}
+
+.customer-account-links a > svg:first-child {
+  color: #064e42;
+}
+
+.customer-account-links a > svg:last-child {
+  color: #758477;
+  transition: transform 150ms ease;
+}
+
+.site-account-dropdown.is-customer-account-dropdown .customer-account-links a:hover,
+.site-account-dropdown.is-customer-account-dropdown .customer-account-links a:focus-visible {
+  background: #f8efe4;
+  color: #064e42;
+}
+
+.customer-account-links a:hover > svg:last-child {
+  transform: translateX(2px);
+}
+
+.customer-account-links a:focus-visible,
+.customer-account-signout button:focus-visible {
+  outline: 2px solid #d8b66a;
+  outline-offset: 2px;
+}
+
+.customer-account-signout {
+  padding-top: 9px;
+  border-top: 1px solid #eee5d5;
+}
+
+.site-account-dropdown.is-customer-account-dropdown .customer-account-signout button {
+  display: flex;
+  min-height: 41px;
+  align-items: center;
+  gap: 10px;
+  padding: 0 10px;
+  border-radius: 10px;
+  color: #a65d56;
+  font-size: 12px;
+  font-weight: 600;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
+}
+
+.site-account-dropdown.is-customer-account-dropdown .customer-account-signout button:hover {
+  background: #f8e9e6;
+  color: #914943;
+}
+
+.customer-account-signout p {
+  margin: 6px 8px 2px;
+  color: #a34038;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+@keyframes customer-account-menu-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 360px) {
+  .site-account-dropdown.is-customer-account-dropdown {
+    width: calc(100vw - 24px);
+    min-width: 0;
+  }
+}
+
+@media (max-width: 930px) {
+  .header-actions > .customer-account-menu {
+    width: fit-content;
+    grid-column: 1 / -1;
+    justify-self: end;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-account-dropdown.is-customer-account-dropdown,
+  .customer-account-links a,
+  .customer-account-links a > svg:last-child,
+  .customer-account-signout button {
+    animation: none;
+    transition: none;
   }
 }
