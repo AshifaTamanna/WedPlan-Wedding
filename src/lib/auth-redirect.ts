@@ -1,4 +1,8 @@
 export function getPostAuthPath(role?: string | null) {
+  if (role === "vendor") {
+    return "/vendor/dashboard";
+  }
+
   if (role !== "customer") {
     return "/";
   }

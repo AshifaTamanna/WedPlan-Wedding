@@ -89,7 +89,7 @@ export function SiteFooter() {
           <Link href="/services">Browse Services</Link>
           <GuestFooterHowItWorksLink />
           <Link href="/signin">Sign In</Link>
-          <Link href="/signup">Vendor Sign Up</Link>
+          <Link href="/vendor/signup">Vendor Sign Up</Link>
         </nav>
 
         <nav aria-label="Wedding categories" className="footer-link-column">

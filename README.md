@@ -20,6 +20,14 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Vendor workspace
+
+Vendor registration and sign-in are available at `/vendor/signup` and `/vendor/signin`. Authenticated vendors can manage their dashboard, services, booking requests, subscription information, and business profile under `/vendor`.
+
+Vendor APIs are served by the Express app in `../evervow-backend`. New services are stored as pending and are excluded from public service results until approved. This repository does not include an Admin review screen or approval API; approval must be performed manually in the `services` collection by setting `approvalStatus` to `approved`, `availability` to `active`, and `isActive` to `true`.
+
+The current service-slot defaults are 3 listings on Free and 10 on Premium. Premium pricing and checkout are not configured, so the dashboard does not simulate an upgrade or payment.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

@@ -7,7 +7,11 @@ import { Eye, EyeOff, LockKeyhole, Mail } from "lucide-react";
 import { authClient } from "@/lib/auth";
 import { getPostAuthPath } from "@/lib/auth-redirect";
 
-export function SignInForm() {
+type SignInFormProps = {
+  vendorOnly?: boolean;
+};
+
+export function SignInForm({ vendorOnly = false }: SignInFormProps) {
   const router = useRouter();
   const [showPassword, setShowPassword] = useState(false);
   const [notice, setNotice] = useState("");
@@ -28,6 +32,15 @@ export function SignInForm() {
 
       if (error) {
         setNotice(error.message ?? "Sign in failed. Please check your details.");
+        return;
+      }
+
+      if (vendorOnly && data?.user.role !== "vendor") {
+        const { error: signOutError } = await authClient.signOut();
+        setNotice(
+          signOutError?.message ??
+            "This account is not registered as a vendor.",
+        );
         return;
       }
 
@@ -52,10 +65,11 @@ export function SignInForm() {
         </svg>
       </div>
       <header className="signin-heading">
-        <h1>Welcome Back</h1>
+        <h1>{vendorOnly ? "Vendor Sign In" : "Welcome Back"}</h1>
         <p>
-          Sign in to manage your wedding bookings, vendor inquiries, and saved
-          services.
+          {vendorOnly
+            ? "Sign in to manage your wedding business and booking requests."
+            : "Sign in to manage your wedding bookings, vendor inquiries, and saved services."}
         </p>
       </header>
 
@@ -122,24 +136,27 @@ export function SignInForm() {
           {isSubmitting ? "Signing In..." : "Sign In"}
         </button>
 
-        <div aria-hidden="true" className="signin-divider">
-          <span />
-          <span>or</span>
-          <span />
-        </div>
-
-        <button
-          className="google-signin-button"
-          onClick={() =>
-            setNotice("Google sign in is not configured yet.")
-          }
-          type="button"
-        >
-          <span aria-hidden="true" className="google-mark">
-            G
-          </span>
-          Continue with Google
-        </button>
+        {!vendorOnly && (
+          <>
+            <div aria-hidden="true" className="signin-divider">
+              <span />
+              <span>or</span>
+              <span />
+            </div>
+            <button
+              className="google-signin-button"
+              onClick={() =>
+                setNotice("Google sign in is not configured yet.")
+              }
+              type="button"
+            >
+              <span aria-hidden="true" className="google-mark">
+                G
+              </span>
+              Continue with Google
+            </button>
+          </>
+        )}
 
         {notice && (
           <p aria-live="polite" className="signin-notice" role="status">
@@ -149,7 +166,10 @@ export function SignInForm() {
       </form>
 
       <p className="signup-prompt">
-        New to WedPlan? <Link href="/signup">Create an Account</Link>
+        New to WedPlan?{" "}
+        <Link href={vendorOnly ? "/vendor/signup" : "/signup"}>
+          {vendorOnly ? "Register as a Vendor" : "Create an Account"}
+        </Link>
       </p>
     </div>
   );

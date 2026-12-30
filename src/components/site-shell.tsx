@@ -14,12 +14,16 @@ export function SiteShell({ children, footer, header }: SiteShellProps) {
   const isAuthenticationPage =
     pathname === "/signin" || pathname === "/signup";
   const isCustomerDashboard = pathname.startsWith("/customer");
+  const isVendorArea = pathname.startsWith("/vendor");
 
   return (
     <>
-      {!isAuthenticationPage && !isCustomerDashboard && header}
+      {!isAuthenticationPage &&
+        !isCustomerDashboard &&
+        !isVendorArea &&
+        header}
       {children}
-      {!isAuthenticationPage && footer}
+      {!isAuthenticationPage && !isVendorArea && footer}
     </>
   );
 }
