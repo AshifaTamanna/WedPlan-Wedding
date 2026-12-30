@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
+  Bell,
   BadgeDollarSign,
   BriefcaseBusiness,
   CalendarDays,
@@ -18,6 +19,7 @@ import {
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { authClient } from "@/lib/auth";
 import { getVendorProfile, type VendorProfile } from "@/lib/vendor-api";
+import { SiteFooter } from "@/components/site-footer";
 
 const vendorNavigation = [
   { href: "/vendor/dashboard", label: "Overview", Icon: LayoutDashboard },
@@ -26,6 +28,12 @@ const vendorNavigation = [
   { href: "/vendor/bookings", label: "Booking Requests", Icon: CalendarDays },
   { href: "/vendor/subscription", label: "Subscription", Icon: BadgeDollarSign },
   { href: "/vendor/profile", label: "Profile Settings", Icon: CircleUserRound },
+];
+
+const publicNavigation = [
+  { href: "/", label: "Home" },
+  { href: "/services", label: "Browse Services" },
+  { href: "/#how-it-works", label: "How It Works" },
 ];
 
 function isVendorNavigationActive(href: string, pathname: string) {
@@ -214,24 +222,27 @@ export function VendorDashboardLayout({
           <span className="vendor-brand-wordmark">WedPlan</span>
           <span className="vendor-brand-label">Professionals</span>
         </Link>
-        <nav aria-label="Vendor dashboard" className="vendor-navigation">
-          {vendorNavigation.map(({ href, label, Icon }) => {
-            const isActive = isVendorNavigationActive(href, pathname);
-            return (
-              <Link
-                aria-current={isActive ? "page" : undefined}
-                className={`vendor-nav-link${isActive ? " is-active" : ""}`}
-                href={href}
-                key={href}
-                onClick={() => setMenuOpen(false)}
-              >
-                <Icon aria-hidden="true" size={16} />
-                {label}
-              </Link>
-            );
-          })}
+        <nav aria-label="Public website" className="vendor-public-navigation">
+          {publicNavigation.map(({ href, label }) => (
+            <Link
+              aria-current={pathname === href ? "page" : undefined}
+              className="vendor-public-nav-link"
+              href={href}
+              key={href}
+            >
+              {label}
+            </Link>
+          ))}
         </nav>
         <div className="vendor-topbar-actions">
+          <button
+            aria-label="Notifications"
+            className="vendor-notification-button"
+            type="button"
+          >
+            <Bell aria-hidden="true" size={18} />
+            <span aria-hidden="true" />
+          </button>
           <div className="vendor-account-menu" ref={accountMenuRef}>
             <button
               aria-controls="vendor-account-dropdown"
@@ -263,7 +274,21 @@ export function VendorDashboardLayout({
                 href="/vendor/profile"
                 onClick={() => setAccountMenuOpen(false)}
               >
-                Business profile
+                <span>My Profile</span>
+                <ChevronRight aria-hidden="true" size={15} />
+              </Link>
+              <Link
+                href="/vendor/profile"
+                onClick={() => setAccountMenuOpen(false)}
+              >
+                <span>Profile Settings</span>
+                <ChevronRight aria-hidden="true" size={15} />
+              </Link>
+              <Link
+                href="/vendor/subscription"
+                onClick={() => setAccountMenuOpen(false)}
+              >
+                <span>Subscription</span>
                 <ChevronRight aria-hidden="true" size={15} />
               </Link>
               <button onClick={handleSignOut} type="button">
@@ -289,33 +314,95 @@ export function VendorDashboardLayout({
           </button>
         </div>
       </header>
+
+      <aside
+        aria-label="Vendor account navigation"
+        className={`vendor-mobile-navigation${menuOpen ? " is-open" : ""}`}
+        id="vendor-dashboard-navigation"
+      >
+        <div className="vendor-sidebar-heading">BUSINESS MANAGEMENT</div>
+        {vendorNavigation.map(({ href, label, Icon }) => {
+          const isActive = isVendorNavigationActive(href, pathname);
+          return (
+            <Link
+              aria-current={isActive ? "page" : undefined}
+              className={`vendor-sidebar-link${isActive ? " is-active" : ""}`}
+              href={href}
+              key={href}
+              onClick={() => setMenuOpen(false)}
+            >
+              <Icon aria-hidden="true" size={18} />
+              <span>{label}</span>
+            </Link>
+          );
+        })}
+        <div className="vendor-sidebar-account">
+          <span
+            aria-hidden="true"
+            className="vendor-sidebar-avatar"
+            style={
+              avatarUrl ? { backgroundImage: `url("${avatarUrl}")` } : undefined
+            }
+          >
+            {!avatarUrl && initials}
+          </span>
+          <span>
+            <strong>{displayName}</strong>
+            <small>Vendor Account</small>
+          </span>
+        </div>
+      </aside>
+      {menuOpen && (
+        <button
+          aria-label="Close navigation"
+          className="vendor-mobile-backdrop"
+          onClick={() => setMenuOpen(false)}
+          type="button"
+        />
+      )}
+
       <div className="vendor-dashboard-frame">
-        {profileError && (
-          <p aria-live="polite" className="vendor-notice is-error" role="alert">
-            {profileError}
-          </p>
-        )}
-        <nav
-          aria-label="Vendor dashboard mobile"
-          className="vendor-mobile-navigation"
-          id="vendor-dashboard-navigation"
-        >
+        <aside aria-label="Business management" className="vendor-sidebar">
+          <div className="vendor-sidebar-heading">BUSINESS MANAGEMENT</div>
           {vendorNavigation.map(({ href, label, Icon }) => (
             <Link
               aria-current={
                 isVendorNavigationActive(href, pathname) ? "page" : undefined
               }
-              className={`vendor-nav-link${isVendorNavigationActive(href, pathname) ? " is-active" : ""}`}
+              className={`vendor-sidebar-link${isVendorNavigationActive(href, pathname) ? " is-active" : ""}`}
               href={href}
               key={href}
-              onClick={() => setMenuOpen(false)}
             >
-              <Icon aria-hidden="true" size={17} />
-              {label}
+              <Icon aria-hidden="true" size={18} />
+              <span>{label}</span>
             </Link>
           ))}
-        </nav>
-        <main className="vendor-dashboard-main">{children}</main>
+          <div className="vendor-sidebar-account">
+            <span
+              aria-hidden="true"
+              className="vendor-sidebar-avatar"
+              style={
+                avatarUrl ? { backgroundImage: `url("${avatarUrl}")` } : undefined
+              }
+            >
+              {!avatarUrl && initials}
+            </span>
+            <span>
+              <strong>{displayName}</strong>
+              <small>Vendor Account</small>
+            </span>
+          </div>
+        </aside>
+
+        <div className="vendor-content-column">
+          {profileError && (
+            <p aria-live="polite" className="vendor-notice is-error" role="alert">
+              {profileError}
+            </p>
+          )}
+          <main className="vendor-dashboard-main">{children}</main>
+          <SiteFooter />
+        </div>
       </div>
     </div>
   );
