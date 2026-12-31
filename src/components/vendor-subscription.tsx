@@ -5,7 +5,6 @@ import { useEffect, useState } from "react";
 import {
   BadgeCheck,
   Check,
-  CircleHelp,
   Crown,
   Sparkles,
 } from "lucide-react";
@@ -16,7 +15,6 @@ export function VendorSubscriptionPage() {
   const [subscription, setSubscription] = useState<VendorSubscription | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [isDowngrading, setIsDowngrading] = useState(false);
-  const [isUpgrading, setIsUpgrading] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
 
@@ -42,32 +40,6 @@ export function VendorSubscriptionPage() {
       active = false;
     };
   }, []);
-
-  async function upgrade() {
-    setIsUpgrading(true);
-    setError("");
-    setNotice("");
-    try {
-      const response = await fetch("/api/checkout_sessions", {
-        method: "POST",
-        credentials: "include",
-      });
-      const data = await response.json();
-      if (!response.ok) {
-        setError(data.error ?? "Premium checkout could not be started.");
-        return;
-      }
-      if (!data.url) {
-        setError("Stripe did not return a checkout URL.");
-        return;
-      }
-      window.location.assign(data.url);
-    } catch {
-      setError("Premium checkout could not be started.");
-    } finally {
-      setIsUpgrading(false);
-    }
-  }
 
   async function downgrade() {
     if (
@@ -219,15 +191,6 @@ export function VendorSubscriptionPage() {
               <button className="vendor-button vendor-button-primary" disabled type="button">
                 Your Current Plan
               </button>
-            ) : subscription.paymentAvailable ? (
-              <button
-                className="vendor-button vendor-button-primary"
-                disabled={isUpgrading}
-                onClick={upgrade}
-                type="button"
-              >
-                {isUpgrading ? "Opening checkout…" : "Upgrade to Premium"}
-              </button>
             ) : (
               <button className="vendor-button vendor-button-primary" disabled type="button">
                 Upgrade unavailable
@@ -236,16 +199,6 @@ export function VendorSubscriptionPage() {
           </article>
         )}
       </section>
-
-      {!subscription.paymentAvailable && (
-        <aside className="vendor-payment-note">
-          <CircleHelp aria-hidden="true" size={18} />
-          <p>
-            Premium checkout is not configured yet. No payment will be accepted
-            or marked successful from this page.
-          </p>
-        </aside>
-      )}
 
       <Link className="vendor-text-link" href="/vendor/services">
         Manage your services

@@ -147,6 +147,7 @@ export function SiteHeader() {
         setIsSigningOut(false);
         return;
       }
+      window.localStorage.removeItem("evervow-auth-token");
       closeCustomerMenus();
       window.location.replace("/");
     } catch (error) {

@@ -18,10 +18,10 @@ export default function SignInPage() {
     if (user) {
       if (user.isBlocked) {
         void authClient.signOut();
+        window.localStorage.removeItem("evervow-auth-token");
         return;
       }
-      router.replace(getRoleDestination(user.role));
-      router.refresh();
+      window.location.replace(getRoleDestination(user.role));
     }
   }, [error, isPending, router, user]);
 

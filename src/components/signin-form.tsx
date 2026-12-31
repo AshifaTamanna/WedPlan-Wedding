@@ -32,18 +32,28 @@ export function SignInForm({ vendorOnly = false, adminOnly = false }: SignInForm
       });
 
       if (error) {
-        setNotice(error.message ?? "Sign in failed. Please check your details.");
+        const message = error.message ?? "Sign in failed.";
+        setNotice(
+          /invalid|credential|password|not found|no account/i.test(message)
+            ? "Email or password is incorrect. Check your account credentials or create a new account."
+            : message,
+        );
         return;
+      }
+
+      if (data?.token) {
+        window.localStorage.setItem("evervow-auth-token", data.token);
       }
 
       if (data?.user.isBlocked) {
         await authClient.signOut();
+        window.localStorage.removeItem("evervow-auth-token");
         setNotice("This account has been blocked.");
         return;
       }
 
-      router.replace(getPostAuthPath(data?.user.role));
-      router.refresh();
+      const destination = getPostAuthPath(data?.user.role);
+      window.location.assign(destination);
     } catch (error) {
       setNotice(
         error instanceof Error ? error.message : "Sign in failed. Please try again.",

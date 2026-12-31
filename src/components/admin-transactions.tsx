@@ -186,7 +186,6 @@ export function AdminTransactions() {
           label: "Failed Payments",
           value: data.statistics.failedPayments,
           formatted: data.statistics.failedPayments.toLocaleString("en-BD"),
-          description: "Verified Stripe failures",
           Icon: CircleSlash2,
           tone: "rose",
         },

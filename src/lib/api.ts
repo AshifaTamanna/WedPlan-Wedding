@@ -1,5 +1,5 @@
 export const API_BASE_URL =
-  process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000";
+  "https://evervow-backend.vercel.app";
 
 export class ApiError extends Error {
   constructor(
@@ -16,6 +16,10 @@ export async function apiRequest<T>(
   init: RequestInit = {},
 ): Promise<T> {
   const headers = new Headers(init.headers);
+  if (typeof window !== "undefined") {
+    const token = window.localStorage.getItem("evervow-auth-token");
+    if (token) headers.set("Authorization", `Bearer ${token}`);
+  }
   if (init.body && !headers.has("Content-Type")) {
     headers.set("Content-Type", "application/json");
   }
